@@ -39,8 +39,10 @@
         <item name="statusBarScrim">?android:colorBackground</item>
     </style>
 
-    <style name="ExpandedTitleSerif" parent="@style/TextAppearance.Material3.HeadlineLarge">
+    <style name="ExpandedTitleSerif" parent="@style/TextAppearance.Material3.HeadlineMedium">
         <item name="fontFamily">@font/serif_font_family</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="CollapsedTitleSerif" parent="@style/TextAppearance.Material3.TitleLarge">
