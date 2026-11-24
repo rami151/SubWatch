@@ -15,6 +15,9 @@
             android:id="@+id/action_dashboard_to_fiche"
             app:destination="@id/ficheFragment" />
         <action
+            android:id="@+id/action_dashboard_to_formulaire"
+            app:destination="@id/formulaireFragment" />
+        <action
             android:id="@+id/action_dashboard_to_settings"
             app:destination="@id/settingsFragment" />
     </fragment>

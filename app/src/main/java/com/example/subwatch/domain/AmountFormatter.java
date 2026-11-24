@@ -91,12 +91,13 @@ public final class AmountFormatter {
     }
 
     /**
-     * Formats minor currency units for UI display with currency symbol (e.g., "15,99 €").
+     * Formats a BigDecimal amount for UI display with currency symbol (e.g., "15,99 €").
      */
-    public static String formatForDisplay(long amountMinor, String currencyCode) {
+    public static String formatForDisplay(BigDecimal value, String currencyCode) {
+        if (value == null) {
+            return "";
+        }
         int fractionDigits = getFractionDigits(currencyCode);
-        BigDecimal value = BigDecimal.valueOf(amountMinor, fractionDigits);
-
         DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.FRANCE);
         symbols.setDecimalSeparator(',');
         symbols.setGroupingSeparator('\u00A0'); // non-breaking space
@@ -116,5 +117,14 @@ public final class AmountFormatter {
         }
 
         return numberStr + "\u00A0" + symbol;
+    }
+
+    /**
+     * Formats minor currency units for UI display with currency symbol (e.g., "15,99 €").
+     */
+    public static String formatForDisplay(long amountMinor, String currencyCode) {
+        int fractionDigits = getFractionDigits(currencyCode);
+        BigDecimal value = BigDecimal.valueOf(amountMinor, fractionDigits);
+        return formatForDisplay(value, currencyCode);
     }
 }
