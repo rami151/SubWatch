@@ -168,4 +168,12 @@
     <string name="stats_empty_title">Aucune donnée</string>
     <string name="stats_empty_subtitle">Ajoutez des abonnements dans votre devise par défaut (%s) pour afficher les statistiques.</string>
     <string name="cd_stats_chart">Graphique de répartition par catégorie</string>
+
+    <!-- Debug (cahier §6) -->
+    <string name="settings_section_debug">Débogage</string>
+    <string name="settings_debug_insert_label">Générer 200 abonnements</string>
+    <string name="settings_debug_insert_subtitle">Insère 200 abonnements de test pour vérifier la fluidité du défilement</string>
+    <string name="btn_generate">Générer</string>
+    <string name="settings_debug_inserting">Génération en cours…</string>
+    <string name="settings_debug_success">200 abonnements de test insérés</string>
 </resources>
