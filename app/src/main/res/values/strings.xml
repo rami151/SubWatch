@@ -142,6 +142,21 @@
     <string name="settings_time_subtitle">Heure locale</string>
     <string name="settings_time_chip_label">Heure</string>
     <string name="settings_dialog_delay_title">Délai de rappel</string>
+    <string name="settings_section_display">Affichage</string>
+    <string name="settings_default_currency_label">Devise par défaut</string>
+    <string name="settings_currency_chip_label">Devise</string>
+    <string name="settings_dialog_currency_title">Devise par défaut</string>
+    <string name="settings_theme_label">Thème</string>
+    <string name="settings_theme_light">Clair</string>
+    <string name="settings_theme_dark">Sombre</string>
+    <string name="settings_theme_system">Système</string>
+    <string name="settings_section_data">Données</string>
+    <string name="settings_export_csv_label">Exporter en CSV</string>
+    <string name="settings_export_csv_subtitle">Vos abonnements enregistrés</string>
+    <string name="btn_export">Exporter</string>
+    <string name="export_success">Export enregistré : %s</string>
+    <string name="export_share_title">Partager l\'export CSV</string>
+    <string name="btn_ok">OK</string>
 
     <!-- Statistiques -->
     <string name="stats_subtitle">Par mois, en %s</string>

@@ -213,6 +213,7 @@ public class SubscriptionsViewModelTest {
         @Override public LiveData<SubscriptionWithCategory> getSubscriptionWithCategoryById(long id) { return null; }
         @Override public SubscriptionWithCategory getSubscriptionWithCategoryByIdSync(long id) { return null; }
         @Override public LiveData<List<SubscriptionWithCategory>> getAllSubscriptionsWithCategory() { return null; }
+        @Override public List<SubscriptionWithCategory> getAllSubscriptionsWithCategorySync() { return Collections.emptyList(); }
         @Override public LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatus(SubscriptionStatus status) {
             return status == SubscriptionStatus.ARCHIVED ? archivedList : activeList;
         }

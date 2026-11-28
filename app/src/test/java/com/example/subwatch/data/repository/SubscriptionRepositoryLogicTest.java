@@ -244,6 +244,11 @@ public class SubscriptionRepositoryLogicTest {
         }
 
         @Override
+        public List<SubscriptionWithCategory> getAllSubscriptionsWithCategorySync() {
+            return Collections.emptyList();
+        }
+
+        @Override
         public LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatus(SubscriptionStatus status) {
             return null;
         }

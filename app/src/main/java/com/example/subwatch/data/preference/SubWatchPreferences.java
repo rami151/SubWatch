@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatDelegate;
 
 /**
  * Manages user preferences in SharedPreferences (F17, D8).
@@ -11,6 +12,7 @@ import androidx.annotation.NonNull;
  * - reminder delay: 3 days (range 0 to 14)
  * - reminder time: 09:00
  * - default currency: EUR
+ * - theme: follows the system
  */
 public class SubWatchPreferences {
 
@@ -20,11 +22,16 @@ public class SubWatchPreferences {
     public static final String KEY_REMINDER_TIME_HOUR = "reminder_time_hour";
     public static final String KEY_REMINDER_TIME_MINUTE = "reminder_time_minute";
     public static final String KEY_DEFAULT_CURRENCY = "default_currency";
+    public static final String KEY_THEME_MODE = "theme_mode";
 
     public static final int DEFAULT_DELAY_DAYS = 3;
     public static final int DEFAULT_TIME_HOUR = 9;
     public static final int DEFAULT_TIME_MINUTE = 0;
     public static final String DEFAULT_CURRENCY = "EUR";
+    public static final String THEME_LIGHT = "light";
+    public static final String THEME_DARK = "dark";
+    public static final String THEME_SYSTEM = "system";
+    public static final String DEFAULT_THEME = THEME_SYSTEM;
 
     private final SharedPreferences prefs;
 
@@ -68,5 +75,21 @@ public class SubWatchPreferences {
 
     public void setDefaultCurrency(@NonNull String currency) {
         prefs.edit().putString(KEY_DEFAULT_CURRENCY, currency).apply();
+    }
+
+    public String getThemeMode() {
+        return prefs.getString(KEY_THEME_MODE, DEFAULT_THEME);
+    }
+
+    public void setThemeMode(@NonNull String mode) {
+        prefs.edit().putString(KEY_THEME_MODE, mode).apply();
+    }
+
+    public static void applyTheme(@NonNull String mode) {
+        switch (mode) {
+            case THEME_LIGHT -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+            case THEME_DARK -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+            default -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+        }
     }
 }

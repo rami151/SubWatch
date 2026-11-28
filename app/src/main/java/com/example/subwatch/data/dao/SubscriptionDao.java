@@ -77,6 +77,10 @@ public interface SubscriptionDao {
     LiveData<List<SubscriptionWithCategory>> getAllSubscriptionsWithCategory();
 
     @Transaction
+    @Query("SELECT * FROM subscription ORDER BY next_due_date ASC")
+    List<SubscriptionWithCategory> getAllSubscriptionsWithCategorySync();
+
+    @Transaction
     @Query("SELECT * FROM subscription WHERE status = :status ORDER BY next_due_date ASC")
     LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatus(SubscriptionStatus status);
 
