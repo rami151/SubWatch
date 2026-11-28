@@ -1,7 +1,7 @@
 # SubWatch Progress
 
 ## Current step
-Step 6: Dashboard and reminders
+Step 7: P2 features
 
 ## Pending pull request
 None.
@@ -14,11 +14,13 @@ None.
 | Step 3: Room data layer per cahier section 8.3 | `b6b6b54` | 2026-11-01 |
 | Step 4: Notification spike on branch spike/notifications (never merged) | `570cbce` | 2026-11-01 |
 | Step 5: Formulaire, Abonnements list and Fiche, matching Figma designs | `f33e5f4` | 2026-11-24 |
+| Step 6: Dashboard and reminders | `4e8c6c8` | 2026-11-28 |
 
 ## Decisions made during the build
 - Pre-approved decisions D1 to D8 recorded in PLAN.md.
 - **Design source of truth**: Switched from `docs/design/` images to the live [Figma design file](https://www.figma.com/design/3AGWKq5YJaOWEkUHlsqJN9/SubWatch) (`3AGWKq5YJaOWEkUHlsqJN9`). Theme tokens (light/dark) and typography (Gelasio Bold) corrected to match Figma.
 - Step 5 decisions: common currency list (15 ISO currencies), decimal amount input in major units converted to minor units, sort mode reset on fragment creation, Archiver button visible but disabled on Fiche pending Step 7.
+- Step 6 decisions: multi-currency summary stacked cards (matching Figma 5:2), pure-Java ReminderSelector with injected Clock (D6), OneTimeWorkRequest self-rescheduling daily reminder (D3, RG13), upcoming list with 5 items and empty state (Figma 9:3278).
 
 ## Cahier changes to apply
 - **RG3 rounding sentence**: Calculations are exact (annual cost in minor units = amount x cycles per year). Rounding (HALF_UP) is only applied when displaying monthly equivalent, and totals are summed before rounding.
