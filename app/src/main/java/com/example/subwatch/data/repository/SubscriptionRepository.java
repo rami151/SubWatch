@@ -172,6 +172,13 @@ public class SubscriptionRepository {
         });
     }
 
+    /**
+     * Synchronously update a subscription (e.g. from background WorkManager worker).
+     */
+    public void updateSync(@NonNull Subscription subscription) {
+        subscriptionDao.update(subscription);
+    }
+
     public void delete(@NonNull Subscription subscription) {
         delete(subscription, null);
     }
@@ -246,31 +253,38 @@ public class SubscriptionRepository {
      */
     public void recalculateOverdueSubscriptions(@NonNull Clock clock, @Nullable Runnable onComplete) {
         executor.execute(() -> {
-            LocalDate today = LocalDate.now(clock);
-            BillingCalculator calculator = new BillingCalculator(clock);
-            List<Subscription> overdueList = subscriptionDao.getOverdueActiveSubscriptionsSync(today);
-            for (Subscription sub : overdueList) {
-                boolean changed = false;
-                // D5: trial end date passed -> is_trial becomes false
-                if (sub.isTrial() && sub.getTrialEndDate() != null && !today.isBefore(sub.getTrialEndDate())) {
-                    sub.setTrial(false);
-                    changed = true;
-                }
-                LocalDate anchor = sub.getTrialEndDate() != null
-                        ? sub.getTrialEndDate()
-                        : sub.getStartDate();
-                LocalDate nextDue = calculator.nextDueDate(anchor, sub.getBillingCycle());
-                if (!nextDue.equals(sub.getNextDueDate())) {
-                    sub.setNextDueDate(nextDue);
-                    changed = true;
-                }
-                if (changed) {
-                    sub.setUpdatedAt(Instant.now(clock));
-                    subscriptionDao.update(sub);
-                }
-            }
+            recalculateOverdueSubscriptionsSync(clock);
             dispatchCallback(onComplete);
         });
+    }
+
+    /**
+     * Synchronously recalculate passed due dates with an injected Clock (RG6, D5).
+     */
+    public void recalculateOverdueSubscriptionsSync(@NonNull Clock clock) {
+        LocalDate today = LocalDate.now(clock);
+        BillingCalculator calculator = new BillingCalculator(clock);
+        List<Subscription> overdueList = subscriptionDao.getOverdueActiveSubscriptionsSync(today);
+        for (Subscription sub : overdueList) {
+            boolean changed = false;
+            // D5: trial end date passed -> is_trial becomes false
+            if (sub.isTrial() && sub.getTrialEndDate() != null && !today.isBefore(sub.getTrialEndDate())) {
+                sub.setTrial(false);
+                changed = true;
+            }
+            LocalDate anchor = sub.getTrialEndDate() != null
+                    ? sub.getTrialEndDate()
+                    : sub.getStartDate();
+            LocalDate nextDue = calculator.nextDueDate(anchor, sub.getBillingCycle());
+            if (!nextDue.equals(sub.getNextDueDate())) {
+                sub.setNextDueDate(nextDue);
+                changed = true;
+            }
+            if (changed) {
+                sub.setUpdatedAt(Instant.now(clock));
+                subscriptionDao.update(sub);
+            }
+        }
     }
 
     // --- Category queries & mutations ---

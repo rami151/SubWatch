@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">#202824</color>
-    <color name="surface">#29332E</color>
-    <color name="surfaceVariant">#35413A</color>
-    <color name="primary">#A3C5A9</color>
-    <color name="onPrimary">#202824</color>
-    <color name="onSurface">#EDF0E7</color>
-    <color name="onSurfaceVariant">#B1BCB1</color>
-    <color name="outlineVariant">#465249</color>
-    <color name="secondaryContainer">#303D34</color>
+    <!-- Dark colors — source of truth: Figma file 3AGWKq5YJaOWEkUHlsqJN9 -->
+    <color name="background">#1F2823</color>
+    <color name="surface">#29322D</color>
+    <color name="surfaceVariant">#343E38</color>
+    <color name="primary">#A5C8AE</color>
+    <color name="onPrimary">#1F2A23</color>
+    <color name="onSurface">#EEF2EE</color>
+    <color name="onSurfaceVariant">#AAB5AE</color>
+    <color name="outlineVariant">#3A4540</color>
+    <color name="secondaryContainer">#2F3D35</color>
     <color name="error">#F2B8B5</color>
     <color name="warning">#E6B450</color>
 </resources>

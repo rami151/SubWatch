@@ -89,4 +89,41 @@
     <string name="dialog_delete_message">Voulez-vous vraiment supprimer cet abonnement ? Cette action est irréversible.</string>
     <string name="dialog_cancel">Annuler</string>
     <string name="dialog_confirm_delete">Supprimer</string>
+
+    <!-- Notifications & Channel -->
+    <string name="notif_channel_name">Rappels SubWatch</string>
+    <string name="notif_channel_description">Notifications de rappel avant chaque échéance d\'abonnement</string>
+    <string name="notif_title_reminder">Rappel d\'échéance</string>
+    <string name="notif_body_regular">%1$s : %2$s dû le %3$s</string>
+    <string name="notif_body_trial">%1$s : Fin de la période d\'essai le %2$s. Prélèvement à suivre (%3$s).</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_permission_banner_text">Les notifications sont désactivées. Vous ne recevrez pas de rappels.</string>
+    <string name="dashboard_btn_activate">Activer</string>
+    <string name="dashboard_per_month">/ mois</string>
+    <string name="dashboard_per_year">/ an</string>
+    <string name="dashboard_trial_additional">+ %1$s / mois après l\'essai (%2$s)</string>
+    <string name="dashboard_trial_count_singular">%d essai en cours</string>
+    <string name="dashboard_trial_count_plural">%d essais en cours</string>
+    <string name="dashboard_trial_end_today">Fin aujourd\'hui</string>
+    <string name="dashboard_trial_end_tomorrow">Fin demain</string>
+    <string name="dashboard_trial_end_in_days">Fin dans %d jours</string>
+    <string name="dashboard_upcoming_title">Prochaines échéances</string>
+    <string name="dashboard_upcoming_count_singular">%d à venir</string>
+    <string name="dashboard_upcoming_count_plural">%d à venir</string>
+    <string name="dashboard_empty_title">Aucun abonnement\npour le moment.</string>
+    <string name="dashboard_empty_btn">Ajouter un abonnement</string>
+
+    <!-- Settings (Minimal Reminders) -->
+    <string name="settings_section_reminders">Rappels</string>
+    <string name="settings_delay_label">Avant l\'échéance</string>
+    <string name="settings_delay_chip_label">Délai</string>
+    <string name="settings_delay_zero">Le jour même (0 jour)</string>
+    <string name="settings_delay_one">1 jour avant</string>
+    <string name="settings_delay_days">%d jours</string>
+    <string name="settings_delay_days_format">%d jours avant</string>
+    <string name="settings_time_label">Heure du rappel</string>
+    <string name="settings_time_subtitle">Heure locale</string>
+    <string name="settings_time_chip_label">Heure</string>
+    <string name="settings_dialog_delay_title">Délai de rappel</string>
 </resources>

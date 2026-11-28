@@ -15,6 +15,8 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.example.subwatch.data.repository.SubscriptionRepository;
 import com.example.subwatch.databinding.ActivityMainBinding;
+import com.example.subwatch.notification.NotificationChannelHelper;
+import com.example.subwatch.worker.ReminderScheduler;
 
 import java.util.Set;
 
@@ -36,6 +38,12 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        // Create notification channel (required since Android 8)
+        NotificationChannelHelper.createChannel(this);
+
+        // Schedule daily reminders if not already scheduled (D3, RG13)
+        ReminderScheduler.scheduleInitial(this);
 
         // Recalculate passed due dates on application launch (RG6, D5)
         SubscriptionRepository.getInstance(getApplication()).recalculateOverdueSubscriptions(null);
