@@ -82,7 +82,13 @@
     <string name="fiche_no_notes">Aucune note</string>
     <string name="btn_edit">Modifier</string>
     <string name="btn_archive">Archiver</string>
+    <string name="btn_reactivate">Réactiver</string>
     <string name="btn_delete">Supprimer</string>
+    <string name="badge_archived">Archivé</string>
+    <string name="fiche_due_date_none">Aucune</string>
+    <string name="snackbar_archived">%s archivé</string>
+    <string name="snackbar_reactivated">%s réactivé</string>
+    <string name="btn_undo">Annuler</string>
 
     <!-- Delete dialog -->
     <string name="dialog_delete_title">Supprimer l\'abonnement</string>

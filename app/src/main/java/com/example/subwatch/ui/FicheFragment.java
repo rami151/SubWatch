@@ -18,8 +18,10 @@ import com.example.subwatch.data.entity.Subscription;
 import com.example.subwatch.data.model.SubscriptionWithCategory;
 import com.example.subwatch.databinding.FragmentFicheBinding;
 import com.example.subwatch.domain.AmountFormatter;
+import com.example.subwatch.domain.SubscriptionStatus;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.time.Clock;
 import java.time.LocalDate;
@@ -113,31 +115,54 @@ public class FicheFragment extends Fragment {
         };
         binding.textFicheCycle.setText("/ " + cycleLabel);
 
-        // Due date row
-        LocalDate nextDue = sub.getNextDueDate();
-        LocalDate today = LocalDate.now(clock);
-        long days = ChronoUnit.DAYS.between(today, nextDue);
-        String dayMonth = nextDue.getDayOfMonth() + " " + nextDue.getMonth().getDisplayName(TextStyle.SHORT, Locale.FRANCE);
+        // Archived status badge & actions
+        boolean isArchived = sub.getStatus() == SubscriptionStatus.ARCHIVED;
+        binding.badgeArchived.setVisibility(isArchived ? View.VISIBLE : View.GONE);
 
-        String relativeText;
-        if (sub.isTrial()) {
-            if (days <= 0) {
-                relativeText = getString(R.string.trial_end_today);
-            } else if (days == 1) {
-                relativeText = getString(R.string.trial_end_tomorrow);
-            } else {
-                relativeText = getString(R.string.trial_end_in_days, (int) days);
-            }
+        if (isArchived) {
+            binding.textFicheDueDate.setText(R.string.fiche_due_date_none);
+            binding.buttonArchive.setText(R.string.btn_reactivate);
+            binding.buttonArchive.setEnabled(true);
+            binding.buttonArchive.setOnClickListener(v -> viewModel.reactivateCurrent(() ->
+                    Snackbar.make(binding.getRoot(),
+                            getString(R.string.snackbar_reactivated, sub.getName()),
+                            Snackbar.LENGTH_SHORT).show()));
         } else {
-            if (days <= 0) {
-                relativeText = getString(R.string.due_today);
-            } else if (days == 1) {
-                relativeText = getString(R.string.due_tomorrow);
+            binding.buttonArchive.setText(R.string.btn_archive);
+            binding.buttonArchive.setEnabled(true);
+            binding.buttonArchive.setOnClickListener(v -> viewModel.archiveCurrent(() ->
+                    Snackbar.make(binding.getRoot(),
+                            getString(R.string.snackbar_archived, sub.getName()),
+                            Snackbar.LENGTH_LONG)
+                            .setAction(R.string.btn_undo, undoView -> viewModel.reactivateCurrent(null))
+                            .show()));
+
+            // Due date row
+            LocalDate nextDue = sub.getNextDueDate();
+            LocalDate today = LocalDate.now(clock);
+            long days = ChronoUnit.DAYS.between(today, nextDue);
+            String dayMonth = nextDue.getDayOfMonth() + " " + nextDue.getMonth().getDisplayName(TextStyle.SHORT, Locale.FRANCE);
+
+            String relativeText;
+            if (sub.isTrial()) {
+                if (days <= 0) {
+                    relativeText = getString(R.string.trial_end_today);
+                } else if (days == 1) {
+                    relativeText = getString(R.string.trial_end_tomorrow);
+                } else {
+                    relativeText = getString(R.string.trial_end_in_days, (int) days);
+                }
             } else {
-                relativeText = getString(R.string.due_in_days, (int) days);
+                if (days <= 0) {
+                    relativeText = getString(R.string.due_today);
+                } else if (days == 1) {
+                    relativeText = getString(R.string.due_tomorrow);
+                } else {
+                    relativeText = getString(R.string.due_in_days, (int) days);
+                }
             }
+            binding.textFicheDueDate.setText(dayMonth + " \u00B7 " + relativeText);
         }
-        binding.textFicheDueDate.setText(dayMonth + " \u00B7 " + relativeText);
 
         // Start date row
         binding.textFicheStartDate.setText(FULL_DATE_FORMATTER.format(sub.getStartDate()));

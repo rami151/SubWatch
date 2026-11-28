@@ -16,6 +16,24 @@
         android:paddingEnd="16dp"
         android:paddingBottom="24dp">
 
+        <!-- Archived status badge -->
+        <TextView
+            android:id="@+id/badgeArchived"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_archived_badge"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:text="@string/badge_archived"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
         <!-- Top Amount & Cycle Header -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -201,7 +219,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:enabled="false"
                 android:minHeight="48dp"
                 android:text="@string/btn_archive" />
 

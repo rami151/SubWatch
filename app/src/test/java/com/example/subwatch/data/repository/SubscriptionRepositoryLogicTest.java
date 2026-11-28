@@ -73,6 +73,27 @@ public class SubscriptionRepositoryLogicTest {
     }
 
     @Test
+    public void testArchiveSetsStatusToArchived_RG5() {
+        Subscription sub = new Subscription.Builder()
+                .id(1)
+                .name("Netflix")
+                .amountMinor(1599)
+                .currency("EUR")
+                .billingCycle(BillingCycle.MONTHLY)
+                .startDate(LocalDate.of(2026, 1, 15))
+                .nextDueDate(LocalDate.of(2026, 11, 15))
+                .status(SubscriptionStatus.ACTIVE)
+                .build();
+        fakeSubscriptionDao.subscriptions.add(sub);
+
+        AtomicBoolean completed = new AtomicBoolean(false);
+        repository.archive(sub, () -> completed.set(true));
+
+        assertEquals(SubscriptionStatus.ARCHIVED, sub.getStatus());
+        assertEquals(1, fakeSubscriptionDao.updateCount);
+    }
+
+    @Test
     public void testRecalculateOverdueSubscriptionsAndFlipsExpiredTrials_RG6_D5() {
         // sub1: expired trial (trialEndDate 2026-10-25 < today 2026-11-01)
         Subscription sub1 = new Subscription.Builder()

@@ -3,6 +3,7 @@ package com.example.subwatch.ui;
 import android.app.Application;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
@@ -67,6 +68,20 @@ public class FicheViewModel extends AndroidViewModel {
         Long id = subscriptionId.getValue();
         if (id != null && id > 0) {
             repository.deleteById(id, onDeleted);
+        }
+    }
+
+    public void archiveCurrent(@Nullable Runnable onArchived) {
+        SubscriptionWithCategory item = subscription.getValue();
+        if (item != null && item.getSubscription() != null) {
+            repository.archive(item.getSubscription(), onArchived);
+        }
+    }
+
+    public void reactivateCurrent(@Nullable Runnable onReactivated) {
+        SubscriptionWithCategory item = subscription.getValue();
+        if (item != null && item.getSubscription() != null) {
+            repository.reactivate(item.getSubscription(), clock, onReactivated);
         }
     }
 }
