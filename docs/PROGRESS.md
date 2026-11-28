@@ -1,7 +1,7 @@
 # SubWatch Progress
 
 ## Current step
-Step 8: Quality and release prep
+Step 9: Report support
 
 ## Pending pull request
 None.
@@ -16,6 +16,7 @@ None.
 | Step 5: Formulaire, Abonnements list and Fiche, matching Figma designs | `f33e5f4` | 2026-11-24 |
 | Step 6: Dashboard and reminders | `4e8c6c8` | 2026-11-28 |
 | Step 7: P2 features | `2fcfdb7` | 2026-11-28 |
+| Step 8: Quality and release prep | `3d374ca` | 2026-11-28 |
 
 ## Decisions made during the build
 - Pre-approved decisions D1 to D8 recorded in PLAN.md.
@@ -23,6 +24,7 @@ None.
 - Step 5 decisions: common currency list (15 ISO currencies), decimal amount input in major units converted to minor units, sort mode reset on fragment creation, Archiver button visible but disabled on Fiche pending Step 7.
 - Step 6 decisions: multi-currency summary stacked cards (matching Figma 5:2), pure-Java ReminderSelector with injected Clock (D6), OneTimeWorkRequest self-rescheduling daily reminder (D3, RG13), upcoming list with 5 items and empty state (Figma 9:3278).
 - Step 7 decisions: Canvas-drawn donut chart without third-party libraries (D1), non-default currency exclusions card in stats (D2), SharedPreferences for theme and default currency (D7, D8), FileProvider cache sharing for CSV export (D8), undo snackbars for archive/reactivation.
+- Step 8 decisions: exhaustive audit documented in docs/AUDIT.md, 200 subscriptions mock generator wired under BuildConfig.DEBUG, R8 whole-program optimization and shrinking enabled for assembleRelease with proguard-rules.pro.
 
 ## Cahier changes to apply
 - **RG3 rounding sentence**: Calculations are exact (annual cost in minor units = amount x cycles per year). Rounding (HALF_UP) is only applied when displaying monthly equivalent, and totals are summed before rounding.
