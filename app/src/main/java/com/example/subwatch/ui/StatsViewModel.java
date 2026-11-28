@@ -29,18 +29,26 @@ public class StatsViewModel extends AndroidViewModel {
     private final LiveData<StatsCalculator.Result> statsResult;
 
     public StatsViewModel(@NonNull Application application) {
-        this(application, SubscriptionRepository.getInstance(application), new SubWatchPreferences(application));
+        this(application, SubscriptionRepository.getInstance(application), new SubWatchPreferences(application),
+                application.getString(R.string.category_uncategorized));
     }
 
     @VisibleForTesting
     public StatsViewModel(@NonNull Application application,
                           @NonNull SubscriptionRepository repository,
                           @NonNull SubWatchPreferences preferences) {
+        this(application, repository, preferences, "Non classé");
+    }
+
+    @VisibleForTesting
+    public StatsViewModel(@NonNull Application application,
+                          @NonNull SubscriptionRepository repository,
+                          @NonNull SubWatchPreferences preferences,
+                          @NonNull String uncategorizedLabel) {
         super(application);
         this.repository = repository;
         this.preferences = preferences;
 
-        String uncategorizedLabel = application.getString(R.string.category_uncategorized);
         int defaultCategoryColor = 0xFF5C675F;
         StatsCalculator calculator = new StatsCalculator();
 

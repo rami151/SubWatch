@@ -35,8 +35,14 @@ public class SubWatchPreferences {
 
     private final SharedPreferences prefs;
 
+    @androidx.annotation.VisibleForTesting
+    protected SubWatchPreferences() {
+        this.prefs = null;
+    }
+
     public SubWatchPreferences(@NonNull Context context) {
-        this.prefs = context.getApplicationContext()
+        Context appCtx = context.getApplicationContext();
+        this.prefs = (appCtx != null ? appCtx : context)
                 .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     }
 

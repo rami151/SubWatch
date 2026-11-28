@@ -5,6 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.util.AttributeSet;
+import android.util.TypedValue;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -59,6 +60,13 @@ public class PieChartView extends View {
     private void init() {
         arcPaint.setStyle(Paint.Style.STROKE);
         arcPaint.setStrokeCap(Paint.Cap.BUTT);
+
+        TypedValue typedValue = new TypedValue();
+        if (getContext().getTheme().resolveAttribute(com.google.android.material.R.attr.colorOutlineVariant, typedValue, true)) {
+            emptyRingColor = typedValue.data;
+        } else {
+            emptyRingColor = 0xFFECE8DE;
+        }
     }
 
     public void setEmptyRingColor(int color) {
