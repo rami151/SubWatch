@@ -249,6 +249,26 @@ public class SubscriptionRepositoryLogicTest {
         }
 
         @Override
+        public LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatusSortedByDueDate(SubscriptionStatus status) {
+            return null;
+        }
+
+        @Override
+        public LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatusSortedByName(SubscriptionStatus status) {
+            return null;
+        }
+
+        @Override
+        public LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatusSortedByCost(SubscriptionStatus status) {
+            return null;
+        }
+
+        @Override
+        public LiveData<Integer> getArchivedCount() {
+            return null;
+        }
+
+        @Override
         public LiveData<List<SubscriptionWithCategory>> getActiveSubscriptionsWithCategorySortedByDueDate() {
             return null;
         }

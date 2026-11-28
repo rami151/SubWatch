@@ -17,6 +17,7 @@ import com.example.subwatch.data.entity.Subscription;
 import com.example.subwatch.data.model.SubscriptionWithCategory;
 import com.example.subwatch.databinding.ItemSubscriptionBinding;
 import com.example.subwatch.domain.AmountFormatter;
+import com.example.subwatch.domain.SubscriptionStatus;
 
 import java.time.Clock;
 import java.time.LocalDate;
@@ -69,11 +70,7 @@ public class SubscriptionAdapter extends ListAdapter<SubscriptionWithCategory, S
             Subscription sub = item.getSubscription();
             Category cat = item.getCategory();
 
-            // Date block (day + short month)
-            LocalDate nextDue = sub.getNextDueDate();
-            binding.textDateDay.setText(String.valueOf(nextDue.getDayOfMonth()));
-            String monthName = nextDue.getMonth().getDisplayName(TextStyle.SHORT, Locale.FRANCE);
-            binding.textDateMonth.setText(monthName);
+            boolean isArchived = sub.getStatus() == SubscriptionStatus.ARCHIVED;
 
             // Category initial circle
             String catName = (cat != null && cat.getName() != null && !cat.getName().trim().isEmpty())
@@ -89,43 +86,69 @@ public class SubscriptionAdapter extends ListAdapter<SubscriptionWithCategory, S
             // Subscription name
             binding.textSubscriptionName.setText(sub.getName());
 
-            // Relative date
-            LocalDate today = LocalDate.now(clock);
-            long days = ChronoUnit.DAYS.between(today, nextDue);
-            boolean isTrial = sub.isTrial();
-            String relativeText;
-            if (isTrial) {
-                if (days <= 0) {
-                    relativeText = context.getString(R.string.trial_end_today);
-                } else if (days == 1) {
-                    relativeText = context.getString(R.string.trial_end_tomorrow);
-                } else {
-                    relativeText = context.getString(R.string.trial_end_in_days, (int) days);
-                }
-            } else {
-                if (days <= 0) {
-                    relativeText = context.getString(R.string.due_today);
-                } else if (days == 1) {
-                    relativeText = context.getString(R.string.due_tomorrow);
-                } else {
-                    relativeText = context.getString(R.string.due_in_days, (int) days);
-                }
-            }
-            binding.textDueRelative.setText(relativeText);
-
-            // Billing cycle + category
+            // Billing cycle
             String cycleText = switch (sub.getBillingCycle()) {
                 case WEEKLY -> context.getString(R.string.cycle_weekly);
                 case MONTHLY -> context.getString(R.string.cycle_monthly);
                 case QUARTERLY -> context.getString(R.string.cycle_quarterly);
                 case YEARLY -> context.getString(R.string.cycle_yearly);
             };
-            binding.textCycleAndCategory.setText(cycleText + " \u00B7 " + catName);
-            binding.badgeTrial.setVisibility(isTrial ? View.VISIBLE : View.GONE);
+
+            if (isArchived) {
+                binding.layoutDateBlock.setVisibility(View.GONE);
+                ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) binding.textCategoryInitial.getLayoutParams();
+                lp.setMarginStart(0);
+                binding.textCategoryInitial.setLayoutParams(lp);
+
+                binding.textDueRelative.setVisibility(View.GONE);
+                binding.textCycleAndCategory.setText(
+                        context.getString(R.string.badge_archived) + " \u00B7 " + cycleText + " \u00B7 " + catName);
+                binding.badgeTrial.setVisibility(View.GONE);
+                binding.textAfterTrial.setVisibility(View.GONE);
+            } else {
+                binding.layoutDateBlock.setVisibility(View.VISIBLE);
+                ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) binding.textCategoryInitial.getLayoutParams();
+                lp.setMarginStart((int) (12 * context.getResources().getDisplayMetrics().density));
+                binding.textCategoryInitial.setLayoutParams(lp);
+
+                // Date block (day + short month)
+                LocalDate nextDue = sub.getNextDueDate();
+                binding.textDateDay.setText(String.valueOf(nextDue.getDayOfMonth()));
+                String monthName = nextDue.getMonth().getDisplayName(TextStyle.SHORT, Locale.FRANCE);
+                binding.textDateMonth.setText(monthName);
+
+                // Relative date
+                LocalDate today = LocalDate.now(clock);
+                long days = ChronoUnit.DAYS.between(today, nextDue);
+                boolean isTrial = sub.isTrial();
+                String relativeText;
+                if (isTrial) {
+                    if (days <= 0) {
+                        relativeText = context.getString(R.string.trial_end_today);
+                    } else if (days == 1) {
+                        relativeText = context.getString(R.string.trial_end_tomorrow);
+                    } else {
+                        relativeText = context.getString(R.string.trial_end_in_days, (int) days);
+                    }
+                } else {
+                    if (days <= 0) {
+                        relativeText = context.getString(R.string.due_today);
+                    } else if (days == 1) {
+                        relativeText = context.getString(R.string.due_tomorrow);
+                    } else {
+                        relativeText = context.getString(R.string.due_in_days, (int) days);
+                    }
+                }
+                binding.textDueRelative.setVisibility(View.VISIBLE);
+                binding.textDueRelative.setText(relativeText);
+
+                binding.textCycleAndCategory.setText(cycleText + " \u00B7 " + catName);
+                binding.badgeTrial.setVisibility(isTrial ? View.VISIBLE : View.GONE);
+                binding.textAfterTrial.setVisibility(isTrial ? View.VISIBLE : View.GONE);
+            }
 
             // Amount
             binding.textAmount.setText(AmountFormatter.formatForDisplay(sub.getAmountMinor(), sub.getCurrency()));
-            binding.textAfterTrial.setVisibility(isTrial ? View.VISIBLE : View.GONE);
 
             // Item click
             itemView.setOnClickListener(v -> onItemClick.accept(item));

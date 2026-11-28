@@ -101,6 +101,18 @@ public class SubscriptionRepository {
         return subscriptionDao.getSubscriptionsWithCategoryByStatus(status);
     }
 
+    public LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatusSortedByDueDate(@NonNull SubscriptionStatus status) {
+        return subscriptionDao.getSubscriptionsWithCategoryByStatusSortedByDueDate(status);
+    }
+
+    public LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatusSortedByName(@NonNull SubscriptionStatus status) {
+        return subscriptionDao.getSubscriptionsWithCategoryByStatusSortedByName(status);
+    }
+
+    public LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatusSortedByCost(@NonNull SubscriptionStatus status) {
+        return subscriptionDao.getSubscriptionsWithCategoryByStatusSortedByCost(status);
+    }
+
     public LiveData<List<SubscriptionWithCategory>> getActiveSubscriptionsWithCategorySortedByDueDate() {
         return subscriptionDao.getActiveSubscriptionsWithCategorySortedByDueDate();
     }
@@ -115,6 +127,10 @@ public class SubscriptionRepository {
 
     public LiveData<Integer> getActiveCount() {
         return subscriptionDao.getActiveCount();
+    }
+
+    public LiveData<Integer> getArchivedCount() {
+        return subscriptionDao.getArchivedCount();
     }
 
     public LiveData<Integer> getActiveTrialCount() {

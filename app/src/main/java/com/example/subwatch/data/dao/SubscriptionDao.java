@@ -81,6 +81,18 @@ public interface SubscriptionDao {
     LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatus(SubscriptionStatus status);
 
     @Transaction
+    @Query("SELECT * FROM subscription WHERE status = :status ORDER BY next_due_date ASC")
+    LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatusSortedByDueDate(SubscriptionStatus status);
+
+    @Transaction
+    @Query("SELECT * FROM subscription WHERE status = :status ORDER BY name COLLATE NOCASE ASC")
+    LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatusSortedByName(SubscriptionStatus status);
+
+    @Transaction
+    @Query("SELECT * FROM subscription WHERE status = :status ORDER BY amount_minor DESC")
+    LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatusSortedByCost(SubscriptionStatus status);
+
+    @Transaction
     @Query("SELECT * FROM subscription WHERE status = 'ACTIVE' ORDER BY next_due_date ASC")
     LiveData<List<SubscriptionWithCategory>> getActiveSubscriptionsWithCategorySortedByDueDate();
 
@@ -94,6 +106,9 @@ public interface SubscriptionDao {
 
     @Query("SELECT COUNT(*) FROM subscription WHERE status = 'ACTIVE'")
     LiveData<Integer> getActiveCount();
+
+    @Query("SELECT COUNT(*) FROM subscription WHERE status = 'ARCHIVED'")
+    LiveData<Integer> getArchivedCount();
 
     @Query("SELECT COUNT(*) FROM subscription WHERE status = 'ACTIVE' AND is_trial = 1")
     LiveData<Integer> getActiveTrialCount();

@@ -51,6 +51,16 @@
     <!-- Abonnements list -->
     <string name="active_count_singular">%d abonnement actif</string>
     <string name="active_count_plural">%d abonnements actifs</string>
+    <string name="archived_count_singular">%d abonnement archivé</string>
+    <string name="archived_count_plural">%d abonnements archivés</string>
+    <string name="search_hint">Rechercher un abonnement</string>
+    <string name="cd_clear_search">Effacer la recherche</string>
+    <string name="filter_active">Actif</string>
+    <string name="filter_archived">Archivé</string>
+    <string name="empty_archived_title">Aucun abonnement archivé</string>
+    <string name="empty_archived_subtitle">Les abonnements résiliés apparaîtront ici.</string>
+    <string name="empty_search_title">Aucun résultat</string>
+    <string name="empty_search_subtitle">Aucun abonnement ne correspond à vos critères de recherche.</string>
     <string name="sort_by_due_date">Trié par échéance</string>
     <string name="sort_by_name">Trié par nom</string>
     <string name="sort_by_cost">Trié par montant</string>
