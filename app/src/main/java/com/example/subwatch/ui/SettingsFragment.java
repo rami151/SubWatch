@@ -78,6 +78,30 @@ public class SettingsFragment extends Fragment {
         });
 
         binding.buttonExportCsv.setOnClickListener(v -> exportCsv());
+
+        if (com.example.subwatch.BuildConfig.DEBUG) {
+            binding.dividerDebug.setVisibility(View.VISIBLE);
+            binding.containerDebug.setVisibility(View.VISIBLE);
+            binding.buttonDebugInsert200.setOnClickListener(v -> insertDebugData());
+        } else {
+            binding.dividerDebug.setVisibility(View.GONE);
+            binding.containerDebug.setVisibility(View.GONE);
+        }
+    }
+
+    private void insertDebugData() {
+        binding.buttonDebugInsert200.setEnabled(false);
+        Snackbar.make(binding.getRoot(), R.string.settings_debug_inserting, Snackbar.LENGTH_SHORT).show();
+
+        SubscriptionRepository repository = SubscriptionRepository.getInstance(requireActivity().getApplication());
+        java.util.List<com.example.subwatch.data.entity.Subscription> mockList =
+                com.example.subwatch.data.util.DebugDataGenerator.generate200Subscriptions(java.time.LocalDate.now());
+
+        repository.insertAll(mockList, () -> {
+            if (!isAdded()) return;
+            binding.buttonDebugInsert200.setEnabled(true);
+            Snackbar.make(binding.getRoot(), R.string.settings_debug_success, Snackbar.LENGTH_SHORT).show();
+        });
     }
 
     private void updateUi() {

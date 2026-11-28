@@ -201,6 +201,13 @@ public class SubscriptionRepository {
         });
     }
 
+    public void insertAll(@NonNull List<Subscription> subscriptions, @Nullable Runnable onComplete) {
+        executor.execute(() -> {
+            subscriptionDao.insertAll(subscriptions);
+            dispatchCallback(onComplete);
+        });
+    }
+
     public void update(@NonNull Subscription subscription) {
         update(subscription, null);
     }
