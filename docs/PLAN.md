@@ -26,4 +26,4 @@
 - [x] **Step 6: Dashboard and reminders**: per-currency summary blocks, upcoming list, trials strip, permission banner, ReminderSelector with tests, ReminderWorker, minimal reminder settings. Milestone: build a debug APK and ask me to use it for a day and report T3, T4, T7 before closing the step.
 - [x] **Step 7: P2 features**: archive and reactivate, filters and search chips, Statistiques with a Canvas pie chart (no chart library), complete Paramètres (theme, default currency, CSV export), dark theme pass.
 - [x] **Step 8: Quality and release prep**: audit of every F and RG into docs/AUDIT.md, manifest and Gradle audit, log audit, debug-only action inserting 200 subscriptions, R8 enabled with an unsigned assembleRelease. I create the signing keystore myself.
-- [ ] **Step 9: Report support**: an outline of the project report from docs/PROGRESS.md and the git log. Do not write the report text.
+- [x] **Step 9: Report support**: an outline of the project report from docs/PROGRESS.md and the git log. Do not write the report text.
