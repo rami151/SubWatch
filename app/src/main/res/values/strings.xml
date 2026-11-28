@@ -51,6 +51,16 @@
     <!-- Abonnements list -->
     <string name="active_count_singular">%d abonnement actif</string>
     <string name="active_count_plural">%d abonnements actifs</string>
+    <string name="archived_count_singular">%d abonnement archivé</string>
+    <string name="archived_count_plural">%d abonnements archivés</string>
+    <string name="search_hint">Rechercher un abonnement</string>
+    <string name="cd_clear_search">Effacer la recherche</string>
+    <string name="filter_active">Actif</string>
+    <string name="filter_archived">Archivé</string>
+    <string name="empty_archived_title">Aucun abonnement archivé</string>
+    <string name="empty_archived_subtitle">Les abonnements résiliés apparaîtront ici.</string>
+    <string name="empty_search_title">Aucun résultat</string>
+    <string name="empty_search_subtitle">Aucun abonnement ne correspond à vos critères de recherche.</string>
     <string name="sort_by_due_date">Trié par échéance</string>
     <string name="sort_by_name">Trié par nom</string>
     <string name="sort_by_cost">Trié par montant</string>
@@ -82,7 +92,13 @@
     <string name="fiche_no_notes">Aucune note</string>
     <string name="btn_edit">Modifier</string>
     <string name="btn_archive">Archiver</string>
+    <string name="btn_reactivate">Réactiver</string>
     <string name="btn_delete">Supprimer</string>
+    <string name="badge_archived">Archivé</string>
+    <string name="fiche_due_date_none">Aucune</string>
+    <string name="snackbar_archived">%s archivé</string>
+    <string name="snackbar_reactivated">%s réactivé</string>
+    <string name="btn_undo">Annuler</string>
 
     <!-- Delete dialog -->
     <string name="dialog_delete_title">Supprimer l\'abonnement</string>
@@ -126,4 +142,30 @@
     <string name="settings_time_subtitle">Heure locale</string>
     <string name="settings_time_chip_label">Heure</string>
     <string name="settings_dialog_delay_title">Délai de rappel</string>
+    <string name="settings_section_display">Affichage</string>
+    <string name="settings_default_currency_label">Devise par défaut</string>
+    <string name="settings_currency_chip_label">Devise</string>
+    <string name="settings_dialog_currency_title">Devise par défaut</string>
+    <string name="settings_theme_label">Thème</string>
+    <string name="settings_theme_light">Clair</string>
+    <string name="settings_theme_dark">Sombre</string>
+    <string name="settings_theme_system">Système</string>
+    <string name="settings_section_data">Données</string>
+    <string name="settings_export_csv_label">Exporter en CSV</string>
+    <string name="settings_export_csv_subtitle">Vos abonnements enregistrés</string>
+    <string name="btn_export">Exporter</string>
+    <string name="export_success">Export enregistré : %s</string>
+    <string name="export_share_title">Partager l\'export CSV</string>
+    <string name="btn_ok">OK</string>
+
+    <!-- Statistiques -->
+    <string name="stats_subtitle">Par mois, en %s</string>
+    <string name="stats_monthly_spending">Dépenses mensuelles · %s</string>
+    <string name="stats_most_expensive_title">Les plus coûteux · par mois</string>
+    <string name="stats_by_currency">Par devise</string>
+    <string name="stats_excluded_notice_single">%1$d abonnement en %2$s n\'est pas inclus (%3$s, %4$s)</string>
+    <string name="stats_excluded_notice_multiple">%1$d abonnements ne sont pas inclus (%2$s)</string>
+    <string name="stats_empty_title">Aucune donnée</string>
+    <string name="stats_empty_subtitle">Ajoutez des abonnements dans votre devise par défaut (%s) pour afficher les statistiques.</string>
+    <string name="cd_stats_chart">Graphique de répartition par catégorie</string>
 </resources>

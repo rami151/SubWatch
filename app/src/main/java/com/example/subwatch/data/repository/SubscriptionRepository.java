@@ -13,9 +13,12 @@ import com.example.subwatch.data.dao.CategoryDao;
 import com.example.subwatch.data.dao.SubscriptionDao;
 import com.example.subwatch.data.entity.Category;
 import com.example.subwatch.data.entity.Subscription;
+import com.example.subwatch.data.export.CsvExporter;
 import com.example.subwatch.data.model.SubscriptionWithCategory;
 import com.example.subwatch.domain.BillingCalculator;
 import com.example.subwatch.domain.SubscriptionStatus;
+
+import java.io.File;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -101,6 +104,18 @@ public class SubscriptionRepository {
         return subscriptionDao.getSubscriptionsWithCategoryByStatus(status);
     }
 
+    public LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatusSortedByDueDate(@NonNull SubscriptionStatus status) {
+        return subscriptionDao.getSubscriptionsWithCategoryByStatusSortedByDueDate(status);
+    }
+
+    public LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatusSortedByName(@NonNull SubscriptionStatus status) {
+        return subscriptionDao.getSubscriptionsWithCategoryByStatusSortedByName(status);
+    }
+
+    public LiveData<List<SubscriptionWithCategory>> getSubscriptionsWithCategoryByStatusSortedByCost(@NonNull SubscriptionStatus status) {
+        return subscriptionDao.getSubscriptionsWithCategoryByStatusSortedByCost(status);
+    }
+
     public LiveData<List<SubscriptionWithCategory>> getActiveSubscriptionsWithCategorySortedByDueDate() {
         return subscriptionDao.getActiveSubscriptionsWithCategorySortedByDueDate();
     }
@@ -115,6 +130,10 @@ public class SubscriptionRepository {
 
     public LiveData<Integer> getActiveCount() {
         return subscriptionDao.getActiveCount();
+    }
+
+    public LiveData<Integer> getArchivedCount() {
+        return subscriptionDao.getArchivedCount();
     }
 
     public LiveData<Integer> getActiveTrialCount() {
@@ -145,6 +164,27 @@ public class SubscriptionRepository {
 
     public SubscriptionWithCategory getSubscriptionWithCategoryByIdSync(long id) {
         return subscriptionDao.getSubscriptionWithCategoryByIdSync(id);
+    }
+
+    public List<SubscriptionWithCategory> getAllSubscriptionsWithCategorySync() {
+        return subscriptionDao.getAllSubscriptionsWithCategorySync();
+    }
+
+    /**
+     * Export all subscriptions with category to CSV file asynchronously (F20, D7).
+     */
+    public void exportAllToCsv(@NonNull File destinationFile, @NonNull Consumer<Boolean> onComplete) {
+        executor.execute(() -> {
+            boolean success = false;
+            try {
+                List<SubscriptionWithCategory> items = subscriptionDao.getAllSubscriptionsWithCategorySync();
+                CsvExporter.exportToFile(items, destinationFile);
+                success = true;
+            } catch (Exception ignored) {
+            }
+            final boolean finalSuccess = success;
+            dispatchCallback(onComplete, finalSuccess);
+        });
     }
 
     // --- Subscription mutations ---

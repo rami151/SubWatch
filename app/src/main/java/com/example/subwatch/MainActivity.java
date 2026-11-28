@@ -13,6 +13,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
+import com.example.subwatch.data.preference.SubWatchPreferences;
 import com.example.subwatch.data.repository.SubscriptionRepository;
 import com.example.subwatch.databinding.ActivityMainBinding;
 import com.example.subwatch.notification.NotificationChannelHelper;
@@ -34,6 +35,9 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SubWatchPreferences preferences = new SubWatchPreferences(this);
+        SubWatchPreferences.applyTheme(preferences.getThemeMode());
+
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         binding = ActivityMainBinding.inflate(getLayoutInflater());

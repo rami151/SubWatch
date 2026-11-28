@@ -16,6 +16,7 @@
 
     <!-- Date box (44x48 dp) -->
     <LinearLayout
+        android:id="@+id/layoutDateBlock"
         android:layout_width="44dp"
         android:layout_height="48dp"
         android:background="@drawable/bg_date_block"
