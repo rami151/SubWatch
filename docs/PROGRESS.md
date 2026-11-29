@@ -27,6 +27,7 @@ None.
 - Step 7 decisions: Canvas-drawn donut chart without third-party libraries (D1), non-default currency exclusions card in stats (D2), SharedPreferences for theme and default currency (D7, D8), FileProvider cache sharing for CSV export (D8), undo snackbars for archive/reactivation.
 - Step 8 decisions: exhaustive audit documented in docs/AUDIT.md, 200 subscriptions mock generator wired under BuildConfig.DEBUG, R8 whole-program optimization and shrinking enabled for assembleRelease with proguard-rules.pro.
 - Step 9 decisions: complete project report outline documented in docs/REPORT_OUTLINE.md covering technical, architectural, testing, and git chronology without generating prose text.
+- UI fix: custom segmented bottom navigation bar matching Figma 5:127/6:260 ensuring tab label text is enclosed inside the active 12dp pill button rather than below an empty M3 indicator icon container.
 
 ## Cahier changes to apply
 - **RG3 rounding sentence**: Calculations are exact (annual cost in minor units = amount x cycles per year). Rounding (HALF_UP) is only applied when displaying monthly equivalent, and totals are summed before rounding.
