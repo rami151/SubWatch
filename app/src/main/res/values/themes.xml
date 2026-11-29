@@ -10,6 +10,8 @@
         <item name="colorOnSurface">@color/onSurface</item>
         <item name="colorSurfaceVariant">@color/surfaceVariant</item>
         <item name="colorOnSurfaceVariant">@color/onSurfaceVariant</item>
+        <item name="colorSecondaryContainer">@color/secondaryContainer</item>
+        <item name="colorOutlineVariant">@color/outlineVariant</item>
         <item name="colorError">@color/error</item>
         <item name="colorWarning">@color/warning</item>
         <!-- Headline text appearance using serif font -->
@@ -52,31 +54,5 @@
     <!-- Toolbar style: transparent background, onSurface icons -->
     <style name="Widget.SubWatch.Toolbar" parent="Widget.Material3.Toolbar">
         <item name="android:background">@android:color/transparent</item>
-    </style>
-
-    <!-- Bottom navigation: text-only style with pill indicator -->
-    <style name="Widget.SubWatch.BottomNav" parent="Widget.Material3.BottomNavigationView">
-        <item name="android:background">?android:colorBackground</item>
-        <item name="labelVisibilityMode">labeled</item>
-        <item name="itemActiveIndicatorStyle">@style/Widget.SubWatch.BottomNav.Indicator</item>
-        <item name="itemTextAppearanceActive">@style/TextAppearance.SubWatch.BottomNav.Active</item>
-        <item name="itemTextAppearanceInactive">@style/TextAppearance.SubWatch.BottomNav.Inactive</item>
-        <item name="itemIconTint">@android:color/transparent</item>
-        <item name="itemIconSize">0dp</item>
-    </style>
-
-    <style name="Widget.SubWatch.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/secondaryContainer</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Material3.Corner.Full</item>
-    </style>
-
-    <style name="TextAppearance.SubWatch.BottomNav.Active" parent="@style/TextAppearance.Material3.LabelMedium">
-        <item name="android:textColor">@color/onSurface</item>
-        <item name="android:textSize">14sp</item>
-    </style>
-
-    <style name="TextAppearance.SubWatch.BottomNav.Inactive" parent="@style/TextAppearance.Material3.LabelMedium">
-        <item name="android:textColor">@color/onSurfaceVariant</item>
-        <item name="android:textSize">14sp</item>
     </style>
 </resources>

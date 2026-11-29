@@ -71,8 +71,10 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(
                 binding.collapsingToolbar, binding.toolbar, navController, appBarConfig);
 
-        // Wire bottom nav to NavController
-        NavigationUI.setupWithNavController(binding.bottomNav, navController);
+        // Wire bottom nav tabs to NavController
+        binding.tabDashboard.setOnClickListener(v -> navigateToTab(R.id.dashboardFragment));
+        binding.tabSubscriptions.setOnClickListener(v -> navigateToTab(R.id.subscriptionsFragment));
+        binding.tabStats.setOnClickListener(v -> navigateToTab(R.id.statsFragment));
 
         // React to every destination change
         navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
@@ -81,6 +83,11 @@ public class MainActivity extends AppCompatActivity {
             boolean isFormulaire = destId == R.id.formulaireFragment;
             boolean isSettings = destId == R.id.settingsFragment;
             boolean isFiche = destId == R.id.ficheFragment;
+
+            // --- Bottom bar active tab selection ---
+            binding.tabDashboard.setSelected(destId == R.id.dashboardFragment);
+            binding.tabSubscriptions.setSelected(destId == R.id.subscriptionsFragment);
+            binding.tabStats.setSelected(destId == R.id.statsFragment);
 
             // --- Bottom bar visibility ---
             // Hide on Formulaire and Paramètres
@@ -125,5 +132,18 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onSupportNavigateUp() {
         return navController.navigateUp() || super.onSupportNavigateUp();
+    }
+
+    private void navigateToTab(int destinationId) {
+        if (navController.getCurrentDestination() != null
+                && navController.getCurrentDestination().getId() == destinationId) {
+            return;
+        }
+        androidx.navigation.NavOptions navOptions = new androidx.navigation.NavOptions.Builder()
+                .setLaunchSingleTop(true)
+                .setRestoreState(true)
+                .setPopUpTo(navController.getGraph().getStartDestinationId(), false, true)
+                .build();
+        navController.navigate(destinationId, null, navOptions);
     }
 }
