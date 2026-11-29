@@ -23,9 +23,9 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/collapsingToolbarLayoutLargeSize"
             android:fitsSystemWindows="true"
-            app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
+            app:expandedTitleMarginBottom="24dp"
             app:expandedTitleMarginStart="16dp"
-            app:expandedTitleMarginBottom="24dp">
+            app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/toolbar"
@@ -47,13 +47,88 @@
         app:layout_behavior="@string/appbar_scrolling_view_behavior"
         app:navGraph="@navigation/nav_graph" />
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
+    <!-- Bottom Navigation Bar (Figma 5:127, 6:260) -->
+    <LinearLayout
         android:id="@+id/bottomNav"
-        style="@style/Widget.SubWatch.BottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        app:elevation="0dp"
-        app:menu="@menu/bottom_nav_menu" />
+        android:background="?attr/colorSurface"
+        android:orientation="vertical">
+
+        <!-- Top border divider 1px (Figma: border-t border-[#e1dcd0]) -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="9dp"
+            android:paddingTop="7dp"
+            android:paddingEnd="9dp"
+            android:paddingBottom="7dp">
+
+            <!-- Tab 1: Tableau de bord -->
+            <TextView
+                android:id="@+id/tabDashboard"
+                android:layout_width="0dp"
+                android:layout_height="59dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_bottom_nav_tab"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="@string/tab_dashboard"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="@color/selector_bottom_nav_text"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Spacer gap 4dp -->
+            <Space
+                android:layout_width="4dp"
+                android:layout_height="match_parent" />
+
+            <!-- Tab 2: Abonnements -->
+            <TextView
+                android:id="@+id/tabSubscriptions"
+                android:layout_width="0dp"
+                android:layout_height="59dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_bottom_nav_tab"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="@string/tab_subscriptions"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="@color/selector_bottom_nav_text"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Spacer gap 4dp -->
+            <Space
+                android:layout_width="4dp"
+                android:layout_height="match_parent" />
+
+            <!-- Tab 3: Statistiques -->
+            <TextView
+                android:id="@+id/tabStats"
+                android:layout_width="0dp"
+                android:layout_height="59dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_bottom_nav_tab"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="@string/tab_stats"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="@color/selector_bottom_nav_text"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
