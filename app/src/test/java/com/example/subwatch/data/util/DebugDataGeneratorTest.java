@@ -6,6 +6,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import com.example.subwatch.data.entity.Subscription;
+import com.example.subwatch.domain.BillingCycle;
 import com.example.subwatch.domain.SubscriptionStatus;
 
 import org.junit.Test;
@@ -18,17 +19,17 @@ import java.util.Set;
 public class DebugDataGeneratorTest {
 
     @Test
-    public void generate50Subscriptions_creates50TunisianMarketSubscriptionsInTnd() {
+    public void generate15Subscriptions_creates15TunisianMarketSubscriptionsInTnd() {
         LocalDate today = LocalDate.of(2026, 12, 4);
-        List<Subscription> subs = DebugDataGenerator.generate50Subscriptions(today);
+        List<Subscription> subs = DebugDataGenerator.generate15Subscriptions(today);
 
-        assertEquals(50, subs.size());
+        assertEquals(15, subs.size());
 
         int activeCount = 0;
         int archivedCount = 0;
         int trialCount = 0;
-        int tndCount = 0;
         Set<Long> categoryIds = new HashSet<>();
+        Set<BillingCycle> cycles = new HashSet<>();
         Set<String> names = new HashSet<>();
 
         for (Subscription sub : subs) {
@@ -37,7 +38,6 @@ public class DebugDataGeneratorTest {
             assertTrue(sub.getNotes() == null || sub.getNotes().length() <= 200);
             assertTrue(sub.getAmountMinor() > 0);
             assertEquals("TND", sub.getCurrency());
-            tndCount++;
             assertNotNull(sub.getBillingCycle());
             assertNotNull(sub.getStartDate());
             assertNotNull(sub.getNextDueDate());
@@ -45,6 +45,7 @@ public class DebugDataGeneratorTest {
             assertNotNull(sub.getCategoryId());
 
             categoryIds.add(sub.getCategoryId());
+            cycles.add(sub.getBillingCycle());
             names.add(sub.getName());
 
             if (sub.getStatus() == SubscriptionStatus.ACTIVE) {
@@ -61,17 +62,16 @@ public class DebugDataGeneratorTest {
             }
         }
 
-        assertEquals(44, activeCount);
-        assertEquals(6, archivedCount);
-        assertEquals(3, trialCount);
-        assertEquals(50, tndCount);
+        assertEquals(13, activeCount);
+        assertEquals(2, archivedCount);
+        assertEquals(2, trialCount);
         assertEquals(7, categoryIds.size());
+        assertEquals(4, cycles.size());
 
         assertTrue(names.contains("Loyer Appartement"));
         assertTrue(names.contains("Fibre Optique Tunisie Télécom"));
         assertTrue(names.contains("Box 4G/5G Orange Tunisie"));
-        assertTrue(names.contains("Box Internet Ooredoo"));
+        assertTrue(names.contains("Forfait Ooredoo Do! Max"));
         assertTrue(names.contains("Facture Électricité STEG"));
-        assertTrue(names.contains("Facture Eau SONEDE"));
     }
 }

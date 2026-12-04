@@ -86,7 +86,7 @@ public class SettingsFragment extends Fragment {
         if (BuildConfig.DEBUG) {
             binding.dividerDebug.setVisibility(View.VISIBLE);
             binding.containerDebug.setVisibility(View.VISIBLE);
-            binding.buttonDebugInsert50.setOnClickListener(v -> insertDebugData());
+            binding.buttonDebugInsert15.setOnClickListener(v -> insertDebugData());
         } else {
             binding.dividerDebug.setVisibility(View.GONE);
             binding.containerDebug.setVisibility(View.GONE);
@@ -94,7 +94,7 @@ public class SettingsFragment extends Fragment {
     }
 
     private void insertDebugData() {
-        binding.buttonDebugInsert50.setEnabled(false);
+        binding.buttonDebugInsert15.setEnabled(false);
         SubscriptionRepository repository = SubscriptionRepository.getInstance(requireActivity().getApplication());
 
         repository.getSubscriptionCount(count -> {
@@ -103,7 +103,7 @@ public class SettingsFragment extends Fragment {
                 runDebugInsert(repository, false);
                 return;
             }
-            binding.buttonDebugInsert50.setEnabled(true);
+            binding.buttonDebugInsert15.setEnabled(true);
             new MaterialAlertDialogBuilder(requireContext())
                     .setTitle(R.string.settings_debug_replace_title)
                     .setMessage(getString(R.string.settings_debug_replace_message, count))
@@ -116,13 +116,13 @@ public class SettingsFragment extends Fragment {
 
     private void runDebugInsert(@NonNull SubscriptionRepository repository, boolean replaceExisting) {
         if (!isAdded() || binding == null) return;
-        binding.buttonDebugInsert50.setEnabled(false);
+        binding.buttonDebugInsert15.setEnabled(false);
         Snackbar.make(binding.getRoot(), R.string.settings_debug_inserting, Snackbar.LENGTH_SHORT).show();
 
-        List<Subscription> mockList = DebugDataGenerator.generate50Subscriptions(LocalDate.now());
+        List<Subscription> mockList = DebugDataGenerator.generate15Subscriptions(LocalDate.now());
         Runnable onDone = () -> {
             if (!isAdded() || binding == null) return;
-            binding.buttonDebugInsert50.setEnabled(true);
+            binding.buttonDebugInsert15.setEnabled(true);
             Snackbar.make(binding.getRoot(), R.string.settings_debug_success, Snackbar.LENGTH_SHORT).show();
         };
 

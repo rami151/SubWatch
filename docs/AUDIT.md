@@ -113,11 +113,11 @@ Document d'audit complet de l'application SubWatch (Version 1.0) couvrant l'ense
 
 ---
 
-## 7. Performance et Outil de Test (Marché Tunisien, 50 Abonnements)
+## 7. Performance et Outil de Test (Marché Tunisien, 15 Abonnements)
 
 - **Exigence cahier §6** : « Démarrage à froid en moins de 2 secondes sur l’appareil de test. Une liste de 200 abonnements défile sans saccade. Aucun accès à la base sur le thread principal. »
 - **Implémentation Débogage** :
-  - Classe `DebugDataGenerator` : Génère 50 abonnements réalistes du marché tunisien en `TND` exclusivement (loyer, fibre Tunisie Télécom, Orange, Ooredoo, Topnet, STEG, SONEDE, assurances, streaming, SaaS ; 7 catégories, 4 cycles de facturation, 44 actifs, 6 archivés, 3 essais).
+  - Classe `DebugDataGenerator` : Génère 15 abonnements réalistes du marché tunisien en `TND` exclusivement (loyer, fibre Tunisie Télécom, Orange, Ooredoo, STEG, GlobalNet, streaming, SaaS ; 7 catégories, 4 cycles de facturation, 13 actifs, 2 archivés, 2 essais).
   - Action intégrée dans `SettingsFragment` (accessible uniquement si `BuildConfig.DEBUG == true`) : bouton permettant d'insérer ou remplacer les abonnements existants via `SubscriptionRepository.insertAll(...)` / `replaceAll(...)` en arrière-plan.
   - Vues de liste : `RecyclerView` avec `DiffUtil`, view holders recyclés, aucune allocation lourde dans `onBindViewHolder`.
 
@@ -148,5 +148,5 @@ Document d'audit complet de l'application SubWatch (Version 1.0) couvrant l'ense
   - `DashboardViewModelTest` : 2 tests (bloc devise unique + bascule dynamique + essais exclus).
   - `StatsCalculatorTest` : 2 tests.
   - `StatsViewModelTest` : 2 tests (transformation + rafraîchissement de devise).
-  - `DebugDataGeneratorTest` : 1 test (validation des 50 abonnements tunisiens en `TND`).
+  - `DebugDataGeneratorTest` : 1 test (validation des 15 abonnements tunisiens en `TND`).
   - `CsvExporterTest`, `SubscriptionsViewModelTest`, `ExampleUnitTest` : 3 tests (1 chacun).
