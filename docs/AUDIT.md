@@ -113,12 +113,12 @@ Document d'audit complet de l'application SubWatch (Version 1.0) couvrant l'ense
 
 ---
 
-## 7. Performance et Outil de Test à 200 Abonnements
+## 7. Performance et Outil de Test (Marché Tunisien, 50 Abonnements)
 
 - **Exigence cahier §6** : « Démarrage à froid en moins de 2 secondes sur l’appareil de test. Une liste de 200 abonnements défile sans saccade. Aucun accès à la base sur le thread principal. »
 - **Implémentation Débogage** :
-  - Classe `DebugDataGenerator` : Génère 200 abonnements variés (7 catégories, 4 cycles de facturation, devises EUR/USD/GBP, dates échelonnées, 180 actifs, 20 archivés, 5 essais).
-  - Action intégrée dans `SettingsFragment` (accessible uniquement si `BuildConfig.DEBUG == true`) : bouton permettant d'injecter instantanément ce jeu d'essai via `SubscriptionRepository.insertAll(...)` en arrière-plan.
+  - Classe `DebugDataGenerator` : Génère 50 abonnements réalistes du marché tunisien (loyer, fibre Tunisie Télécom, Orange, Ooredoo, Topnet, STEG, SONEDE, assurances, streaming, SaaS ; 7 catégories, 4 cycles de facturation, devises TND/USD/EUR, 44 actifs, 6 archivés, 3 essais).
+  - Action intégrée dans `SettingsFragment` (accessible uniquement si `BuildConfig.DEBUG == true`) : bouton permettant d'insérer ou remplacer les abonnements existants via `SubscriptionRepository.insertAll(...)` / `replaceAll(...)` en arrière-plan.
   - Vues de liste : `RecyclerView` avec `DiffUtil`, view holders recyclés, aucune allocation lourde dans `onBindViewHolder`.
 
 ---
@@ -137,15 +137,14 @@ Document d'audit complet de l'application SubWatch (Version 1.0) couvrant l'ense
 
 ## 9. Synthèse des Tests Automatisés
 
-- `./gradlew testDebugUnitTest` : **101 tests passés avec succès**, 0 échec, 0 ignoré.
+- `./gradlew testDebugUnitTest` : **103 tests passés avec succès**, 0 échec, 0 ignoré.
 - Suites de tests :
-  - `BillingCalculatorTest` : 30 tests (échéances, cycles, fin de mois, années bissextiles, essais).
-  - `CostCalculatorTest` : 11 tests (coûts mensuels/annuels, arrondis, multi-devises).
-  - `ReminderSelectorTest` : 10 tests (sélection des notifications, fenêtres d'anticipation, essais, anti-doublon).
-  - `StatsCalculatorTest` : 4 tests (répartition par catégorie, totaux, top 5, devises exclues).
-  - `SubscriptionsViewModelTest` : 7 tests (tri, filtrage par statut et catégorie, recherche).
-  - `StatsViewModelTest` : 5 tests (états UI statistiques, devises multiples, empty state).
-  - `CsvExporterTest` : 3 tests (structure CSV, échappement RFC 4180).
-  - `SubscriptionRepositoryLogicTest` : 3 tests (export fichier, helpers repository).
-  - `DebugDataGeneratorTest` : 1 test (validation des 200 abonnements générés).
-  - Tests entités et convertisseurs Room.
+  - `BillingCalculatorNextDueDateTest` & `BillingCalculatorOccurrenceSequenceTest` : 29 tests (25 + 4).
+  - `CostCalculatorCostTest` & `CostCalculatorTotalsTest` : 37 tests (33 + 4).
+  - `ReminderSelectorTest` : 12 tests.
+  - `AmountFormatterTest` : 7 tests (dont TND 3 décimales).
+  - `SubscriptionRepositoryLogicTest` : 4 tests.
+  - `ConvertersTest` & `EntityTest` : 7 tests (4 + 3).
+  - `StatsCalculatorTest` : 2 tests.
+  - `DebugDataGeneratorTest` : 1 test (validation des 50 abonnements tunisiens générés).
+  - `CsvExporterTest`, `StatsViewModelTest`, `SubscriptionsViewModelTest`, `ExampleUnitTest` : 4 tests (1 chacun).
