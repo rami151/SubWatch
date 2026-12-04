@@ -18,7 +18,7 @@ import java.util.Set;
 public class DebugDataGeneratorTest {
 
     @Test
-    public void generate50Subscriptions_creates50TunisianMarketSubscriptions() {
+    public void generate50Subscriptions_creates50TunisianMarketSubscriptionsInTnd() {
         LocalDate today = LocalDate.of(2026, 12, 4);
         List<Subscription> subs = DebugDataGenerator.generate50Subscriptions(today);
 
@@ -28,8 +28,6 @@ public class DebugDataGeneratorTest {
         int archivedCount = 0;
         int trialCount = 0;
         int tndCount = 0;
-        int usdCount = 0;
-        int eurCount = 0;
         Set<Long> categoryIds = new HashSet<>();
         Set<String> names = new HashSet<>();
 
@@ -38,7 +36,8 @@ public class DebugDataGeneratorTest {
             assertTrue(sub.getName().length() > 0 && sub.getName().length() <= 50);
             assertTrue(sub.getNotes() == null || sub.getNotes().length() <= 200);
             assertTrue(sub.getAmountMinor() > 0);
-            assertNotNull(sub.getCurrency());
+            assertEquals("TND", sub.getCurrency());
+            tndCount++;
             assertNotNull(sub.getBillingCycle());
             assertNotNull(sub.getStartDate());
             assertNotNull(sub.getNextDueDate());
@@ -60,22 +59,12 @@ public class DebugDataGeneratorTest {
                 assertTrue(sub.getTrialEndDate().isAfter(sub.getStartDate()));
                 assertTrue(sub.getTrialEndDate().isAfter(today));
             }
-
-            if ("TND".equals(sub.getCurrency())) {
-                tndCount++;
-            } else if ("USD".equals(sub.getCurrency())) {
-                usdCount++;
-            } else if ("EUR".equals(sub.getCurrency())) {
-                eurCount++;
-            }
         }
 
         assertEquals(44, activeCount);
         assertEquals(6, archivedCount);
         assertEquals(3, trialCount);
-        assertEquals(38, tndCount);
-        assertEquals(8, usdCount);
-        assertEquals(4, eurCount);
+        assertEquals(50, tndCount);
         assertEquals(7, categoryIds.size());
 
         assertTrue(names.contains("Loyer Appartement"));

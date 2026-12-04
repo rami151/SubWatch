@@ -73,46 +73,46 @@ public final class DebugDataGenerator {
 
             // --- Vidéo (1L) ---
             new Entry("Shahid VIP", 14_900L, "TND", BillingCycle.MONTHLY, 1L, 2, true, false, "Essai Pack Sport et Divertissement"),
-            new Entry("Netflix Tunisie", 999L, "USD", BillingCycle.MONTHLY, 1L, 12, false, false, "Forfait Standard via carte CTI"),
+            new Entry("Netflix Tunisie", 32_000L, "TND", BillingCycle.MONTHLY, 1L, 12, false, false, "Forfait Standard"),
             new Entry("Watch iT", 12_000L, "TND", BillingCycle.MONTHLY, 1L, 14, false, false, "Séries et chaînes arabes en streaming"),
             new Entry("beIN Connect Tunisie", 39_000L, "TND", BillingCycle.MONTHLY, 1L, 16, false, false, "Matchs Ligue des Champions et championnats"),
             new Entry("YouTube Premium", 19_500L, "TND", BillingCycle.MONTHLY, 1L, 17, false, false, "Lecture sans publicité et YouTube Music"),
-            new Entry("Disney+", 899L, "EUR", BillingCycle.MONTHLY, 1L, 19, false, false, "Catalogue Marvel, Pixar et Star Wars"),
+            new Entry("Disney+", 29_000L, "TND", BillingCycle.MONTHLY, 1L, 19, false, false, "Catalogue Marvel, Pixar et Star Wars"),
             new Entry("Amazon Prime Video", 15_000L, "TND", BillingCycle.MONTHLY, 1L, 21, false, true, "Résilié après la fin de saison"),
 
             // --- Musique (2L) ---
             new Entry("Spotify Tunisie", 14_500L, "TND", BillingCycle.MONTHLY, 2L, 23, false, false, "Compte individuel facturé via opérateur"),
             new Entry("Anghami Plus", 11_900L, "TND", BillingCycle.MONTHLY, 2L, 24, false, false, "Paiement mensuel sur solde Tunisie Télécom"),
             new Entry("Apple Music", 15_900L, "TND", BillingCycle.MONTHLY, 2L, 26, false, false, "Audio spatial Lossless"),
-            new Entry("Deezer Premium", 1099L, "EUR", BillingCycle.MONTHLY, 2L, 27, false, true, "Ancien compte remplacé par Spotify"),
+            new Entry("Deezer Premium", 22_000L, "TND", BillingCycle.MONTHLY, 2L, 27, false, true, "Ancien compte remplacé par Spotify"),
             new Entry("YallaPlay Musique", 4_500L, "TND", BillingCycle.WEEKLY, 2L, 3, false, false, "Pass musical hebdomadaire mobile"),
 
             // --- Cloud (3L) ---
-            new Entry("iCloud+ 200 Go", 299L, "EUR", BillingCycle.MONTHLY, 3L, 1, false, false, "Sauvegarde iPhone et photothèque"),
+            new Entry("iCloud+ 200 Go", 10_500L, "TND", BillingCycle.MONTHLY, 3L, 1, false, false, "Sauvegarde iPhone et photothèque"),
             new Entry("Google One 100 Go", 6_500L, "TND", BillingCycle.MONTHLY, 3L, 5, false, false, "Stockage Google Drive et Gmail"),
             new Entry("Microsoft OneDrive", 32_000L, "TND", BillingCycle.YEARLY, 3L, 28, false, false, "Archivage annuel documents personnels"),
-            new Entry("Dropbox Plus", 1199L, "USD", BillingCycle.MONTHLY, 3L, 11, false, true, "Ancien espace de partage fichiers"),
+            new Entry("Dropbox Plus", 38_000L, "TND", BillingCycle.MONTHLY, 3L, 11, false, true, "Ancien espace de partage fichiers"),
             new Entry("Nom de domaine .tn", 45_000L, "TND", BillingCycle.YEARLY, 3L, 29, false, false, "Renouvellement annuel auprès de l'ATI"),
-            new Entry("Hébergement OVH Cloud", 599L, "EUR", BillingCycle.MONTHLY, 3L, 15, false, false, "Serveur VPS projets web"),
+            new Entry("Hébergement OVH Cloud", 20_000L, "TND", BillingCycle.MONTHLY, 3L, 15, false, false, "Serveur VPS projets web"),
 
             // --- Logiciels (4L) ---
-            new Entry("ChatGPT Plus", 2000L, "USD", BillingCycle.MONTHLY, 4L, 2, false, false, "Paiement via Carte Technologique CTI"),
+            new Entry("ChatGPT Plus", 65_000L, "TND", BillingCycle.MONTHLY, 4L, 2, false, false, "Assistant IA personnel"),
             new Entry("Microsoft 365 Personnel", 24_000L, "TND", BillingCycle.MONTHLY, 4L, 7, false, false, "Suite Word, Excel et PowerPoint"),
             new Entry("Canva Pro", 36_000L, "TND", BillingCycle.MONTHLY, 4L, 13, false, false, "Créations graphiques et réseaux sociaux"),
-            new Entry("GitHub Copilot", 1000L, "USD", BillingCycle.MONTHLY, 4L, 18, false, false, "Assistant de programmation IA"),
-            new Entry("Adobe Creative Cloud", 5999L, "USD", BillingCycle.MONTHLY, 4L, 22, false, true, "Licence résiliée après le PFE"),
+            new Entry("GitHub Copilot", 32_000L, "TND", BillingCycle.MONTHLY, 4L, 18, false, false, "Assistant de programmation IA"),
+            new Entry("Adobe Creative Cloud", 185_000L, "TND", BillingCycle.MONTHLY, 4L, 22, false, true, "Licence résiliée après le PFE"),
             new Entry("Antivirus Kaspersky", 65_000L, "TND", BillingCycle.YEARLY, 4L, 26, false, false, "Licence annuelle protection 1 PC"),
 
             // --- Éducation (5L) ---
             new Entry("GoMyCode Parcours", 320_000L, "TND", BillingCycle.MONTHLY, 5L, 4, false, false, "Échéance mensuelle formation développement"),
-            new Entry("Coursera Plus", 3900L, "USD", BillingCycle.MONTHLY, 5L, 5, true, false, "Essai gratuit certification professionnelle"),
+            new Entry("Coursera Plus", 120_000L, "TND", BillingCycle.MONTHLY, 5L, 5, true, false, "Essai gratuit certification professionnelle"),
             new Entry("Duolingo Super", 24_000L, "TND", BillingCycle.MONTHLY, 5L, 8, true, false, "Essai gratuit 14 jours langues"),
             new Entry("TakiAcademy Soutien", 75_000L, "TND", BillingCycle.MONTHLY, 5L, 14, false, true, "Soutien scolaire en ligne"),
 
             // --- Jeux (6L) ---
             new Entry("PlayStation Plus Extra", 38_000L, "TND", BillingCycle.MONTHLY, 6L, 6, false, false, "Recharge carte PSN boutique Tunis"),
-            new Entry("Xbox Game Pass", 1499L, "USD", BillingCycle.MONTHLY, 6L, 9, false, false, "Catalogue jeux PC et console"),
-            new Entry("Discord Nitro", 999L, "USD", BillingCycle.MONTHLY, 6L, 20, false, false, "Boost serveur et partage HD"),
+            new Entry("Xbox Game Pass", 48_000L, "TND", BillingCycle.MONTHLY, 6L, 9, false, false, "Catalogue jeux PC et console"),
+            new Entry("Discord Nitro", 32_000L, "TND", BillingCycle.MONTHLY, 6L, 20, false, false, "Boost serveur et partage HD"),
             new Entry("Orange Gaming Club", 5_000L, "TND", BillingCycle.WEEKLY, 6L, 1, false, false, "Pass jeux hebdomadaire mobile Orange")
     };
 
