@@ -457,7 +457,7 @@
                 android:textColor="?attr/colorPrimary"
                 android:textStyle="bold" />
 
-            <!-- Row: Générer 200 abonnements -->
+            <!-- Row: Générer 15 abonnements -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -493,7 +493,7 @@
                 </LinearLayout>
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/buttonDebugInsert200"
+                    android:id="@+id/buttonDebugInsert15"
                     style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

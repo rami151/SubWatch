@@ -11,6 +11,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.example.subwatch.data.entity.Category;
 import com.example.subwatch.data.entity.Subscription;
+import com.example.subwatch.data.preference.SubWatchPreferences;
 import com.example.subwatch.data.repository.SubscriptionRepository;
 import com.example.subwatch.domain.AmountFormatter;
 import com.example.subwatch.domain.BillingCalculator;
@@ -32,7 +33,7 @@ import java.util.Map;
 public class FormulaireViewModel extends AndroidViewModel {
 
     public static final List<String> COMMON_CURRENCIES = Collections.unmodifiableList(Arrays.asList(
-            "EUR", "USD", "GBP", "CHF", "CAD", "AUD", "JPY", "KWD", "BHD", "CNY", "INR", "BRL", "MAD", "TND", "SAR"
+            "TND", "EUR", "USD", "GBP", "CHF", "CAD", "AUD", "JPY", "KWD", "BHD", "CNY", "INR", "BRL", "MAD", "SAR"
     ));
 
     public static final String FIELD_NAME = "name";
@@ -52,7 +53,7 @@ public class FormulaireViewModel extends AndroidViewModel {
 
     private final MutableLiveData<String> name = new MutableLiveData<>("");
     private final MutableLiveData<String> amount = new MutableLiveData<>("");
-    private final MutableLiveData<String> currency = new MutableLiveData<>("EUR");
+    private final MutableLiveData<String> currency = new MutableLiveData<>(SubWatchPreferences.DEFAULT_CURRENCY);
     private final MutableLiveData<BillingCycle> billingCycle = new MutableLiveData<>(BillingCycle.MONTHLY);
     private final MutableLiveData<LocalDate> startDate = new MutableLiveData<>();
     private final MutableLiveData<Long> categoryId = new MutableLiveData<>(null);
@@ -65,18 +66,30 @@ public class FormulaireViewModel extends AndroidViewModel {
     private final LiveData<List<Category>> allCategories;
 
     public FormulaireViewModel(@NonNull Application application) {
-        this(application, SubscriptionRepository.getInstance(application), Clock.systemDefaultZone());
+        this(application, SubscriptionRepository.getInstance(application), Clock.systemDefaultZone(),
+                new SubWatchPreferences(application));
     }
 
     @VisibleForTesting
     public FormulaireViewModel(@NonNull Application application,
                                @NonNull SubscriptionRepository repository,
                                @NonNull Clock clock) {
+        this(application, repository, clock, null);
+    }
+
+    @VisibleForTesting
+    public FormulaireViewModel(@NonNull Application application,
+                               @NonNull SubscriptionRepository repository,
+                               @NonNull Clock clock,
+                               @Nullable SubWatchPreferences preferences) {
         super(application);
         this.repository = repository;
         this.clock = clock;
         this.allCategories = repository.getAllCategories();
         this.startDate.setValue(LocalDate.now(clock));
+        if (preferences != null) {
+            this.currency.setValue(preferences.getDefaultCurrency());
+        }
     }
 
     public LiveData<String> getName() {
@@ -223,7 +236,7 @@ public class FormulaireViewModel extends AndroidViewModel {
 
         // Montant validation (F1, RG8)
         String currentAmount = amount.getValue();
-        String currentCurrency = currency.getValue() != null ? currency.getValue() : "EUR";
+        String currentCurrency = currency.getValue() != null ? currency.getValue() : SubWatchPreferences.DEFAULT_CURRENCY;
         if (currentAmount == null || currentAmount.trim().isEmpty()) {
             newErrors.put(FIELD_AMOUNT, "Champ requis. Saisissez un montant.");
         } else {
@@ -274,7 +287,7 @@ public class FormulaireViewModel extends AndroidViewModel {
         }
 
         String currentName = name.getValue().trim();
-        String currentCurrency = currency.getValue() != null ? currency.getValue() : "EUR";
+        String currentCurrency = currency.getValue() != null ? currency.getValue() : SubWatchPreferences.DEFAULT_CURRENCY;
         long amountMinor = AmountFormatter.parseToMinorUnits(amount.getValue(), currentCurrency);
         BillingCycle cycle = billingCycle.getValue() != null ? billingCycle.getValue() : BillingCycle.MONTHLY;
         LocalDate start = startDate.getValue();

@@ -134,6 +134,38 @@ public class SubscriptionRepositoryLogicTest {
         assertEquals(LocalDate.of(2026, 11, 15), sub2.getNextDueDate());
     }
 
+    @Test
+    public void testReplaceAllReplacesExistingSubscriptions() {
+        Subscription oldSub = new Subscription.Builder()
+                .id(1)
+                .name("Old Sub")
+                .amountMinor(1000)
+                .currency("EUR")
+                .billingCycle(BillingCycle.MONTHLY)
+                .startDate(LocalDate.of(2026, 1, 1))
+                .nextDueDate(LocalDate.of(2026, 12, 1))
+                .status(SubscriptionStatus.ACTIVE)
+                .build();
+        fakeSubscriptionDao.subscriptions.add(oldSub);
+
+        Subscription newSub = new Subscription.Builder()
+                .id(2)
+                .name("Fibre Tunisie Télécom")
+                .amountMinor(89900)
+                .currency("TND")
+                .billingCycle(BillingCycle.MONTHLY)
+                .startDate(LocalDate.of(2026, 1, 1))
+                .nextDueDate(LocalDate.of(2026, 12, 1))
+                .status(SubscriptionStatus.ACTIVE)
+                .build();
+
+        AtomicBoolean completed = new AtomicBoolean(false);
+        repository.replaceAll(Collections.singletonList(newSub), () -> completed.set(true));
+
+        assertEquals(1, fakeSubscriptionDao.subscriptions.size());
+        assertEquals("Fibre Tunisie Télécom", fakeSubscriptionDao.subscriptions.get(0).getName());
+    }
+
     // --- Minimal fakes for repository logic test ---
 
     private static class FakeSubscriptionDao implements SubscriptionDao {
@@ -174,6 +206,13 @@ public class SubscriptionRepositoryLogicTest {
         public int deleteById(long id) {
             subscriptions.removeIf(s -> s.getId() == id);
             return 1;
+        }
+
+        @Override
+        public int deleteAll() {
+            int count = subscriptions.size();
+            subscriptions.clear();
+            return count;
         }
 
         @Override

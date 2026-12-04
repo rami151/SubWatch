@@ -24,8 +24,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Fragment displaying statistics: monthly category breakdown with Canvas donut chart (F15),
- * notice for excluded currencies (RG9, D2), and top 5 most expensive subscriptions.
+ * Fragment displaying statistics: monthly category breakdown with Canvas donut chart (F15)
+ * and top 5 most expensive subscriptions.
  */
 public class StatsFragment extends Fragment {
 
@@ -47,6 +47,14 @@ public class StatsFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(StatsViewModel.class);
 
         observeViewModel();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (viewModel != null) {
+            viewModel.refreshCurrency();
+        }
     }
 
     private void observeViewModel() {
@@ -100,39 +108,6 @@ public class StatsFragment extends Fragment {
             binding.layoutCategoryLegend.addView(catBinding.getRoot());
         }
         binding.pieChartView.setSlices(slices);
-
-        // Excluded currencies notice (RG9, D2)
-        List<StatsCalculator.ExcludedSubscription> excluded = result.getExcludedSubscriptions();
-        if (excluded.isEmpty()) {
-            binding.cardExcludedNotice.setVisibility(View.GONE);
-        } else {
-            binding.cardExcludedNotice.setVisibility(View.VISIBLE);
-            if (excluded.size() == 1) {
-                StatsCalculator.ExcludedSubscription item = excluded.get(0);
-                String formatted = AmountFormatter.formatForDisplay(item.getAmountMinor(), item.getCurrency());
-                binding.textExcludedNotice.setText(getString(
-                        R.string.stats_excluded_notice_single,
-                        1,
-                        item.getCurrency(),
-                        item.getName(),
-                        formatted
-                ));
-            } else {
-                StringBuilder names = new StringBuilder();
-                for (int i = 0; i < excluded.size(); i++) {
-                    if (i > 0) names.append(", ");
-                    StatsCalculator.ExcludedSubscription item = excluded.get(i);
-                    names.append(item.getName()).append(" (")
-                            .append(AmountFormatter.formatForDisplay(item.getAmountMinor(), item.getCurrency()))
-                            .append(")");
-                }
-                binding.textExcludedNotice.setText(getString(
-                        R.string.stats_excluded_notice_multiple,
-                        excluded.size(),
-                        names.toString()
-                ));
-            }
-        }
 
         // Top 5 ranking
         binding.layoutTopSubscriptions.removeAllViews();

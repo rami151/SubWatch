@@ -31,7 +31,7 @@ Document d'audit complet de l'application SubWatch (Version 1.0) couvrant l'ense
 | **F10** | Contenu de notification (nom, montant formaté, date) et ouverture directe de la fiche au clic. | **CONFORME** | `ReminderWorker`, `MainActivity` (Navigation deep-link) | `ReminderWorkerTest` / Spike tests |
 | **F11** | Notification d'essai explicite avertissant de la fin de l'essai et du prélèvement à venir. | **CONFORME** | `ReminderWorker`, `ReminderSelector` | `ReminderSelectorTest` |
 | **F12** | Bandeau d'avertissement et bouton de redirection vers les paramètres en cas de refus de permission de notification. | **CONFORME** | `DashboardFragment`, `DashboardViewModel` | Validation manuelle & tests UI |
-| **F13** | Coût mensuel équivalent et annuel des actifs affichés séparément par devise (RG4). | **CONFORME** | `CostCalculator`, `DashboardFragment` | `CostCalculatorTest` (C01-C11) |
+| **F13** | Coût mensuel équivalent et annuel des actifs affichés pour la devise par défaut sélectionnée en Paramètres (actualisé dynamiquement au retour). | **CONFORME** | `CostCalculator`, `DashboardFragment`, `DashboardViewModel` | `CostCalculatorTest` (C01-C11), `DashboardViewModelTest` |
 | **F14** | Affichage des 5 prochaines échéances et décompte des essais en cours. | **CONFORME** | `DashboardFragment`, `DashboardViewModel`, `SubscriptionDao` | `DashboardViewModelTest`, `SubscriptionDaoTest` |
 | **F15** | Statistiques par catégorie (graphique en anneau Canvas) et top 5 des abonnements les plus coûteux dans la devise par défaut (RG9). | **CONFORME** | `StatsCalculator`, `PieChartView`, `StatsFragment`, `StatsViewModel` | `StatsCalculatorTest`, `StatsViewModelTest` |
 | **F16** | Catégories prédéfinies : Vidéo, Musique, Cloud, Logiciels, Éducation, Jeux, Autre. | **CONFORME** | `AppDatabase` (Callback pré-remplissage) | `AppDatabaseTest`, `CategoryDaoTest` |
@@ -54,7 +54,7 @@ Document d'audit complet de l'application SubWatch (Version 1.0) couvrant l'ense
 | **RG6** | Recalcul des échéances dépassées à l'ouverture de l'application et lors du traitement quotidien des rappels. | **CONFORME** | `DashboardViewModel`, `ReminderWorker`, `BillingCalculator` |
 | **RG7** | Un rappel n'est envoyé qu'une seule fois par échéance (`last_notified_due`). | **CONFORME** | `ReminderSelector.java`, `ReminderWorker.java` |
 | **RG8** | Montants stockés sous forme d'entiers dans la plus petite unité de la devise (centimes). Aucun `float` ou `double`. | **CONFORME** | Audit de code : 0 `float`/`double` monétaire dans tout le projet |
-| **RG9** | Statistiques par catégorie calculées dans la devise par défaut uniquement ; les autres devises sont signalées dans un encart dédié. | **CONFORME** | `StatsCalculator.java`, `StatsFragment.java` |
+| **RG9** | Statistiques par catégorie calculées dans la devise par défaut uniquement (`StatsCalculator` isole les autres devises ; bandeau d'exclusion retiré de l'UI à la demande utilisateur). | **CONFORME** | `StatsCalculator.java`, `StatsFragment.java` |
 | **RG10** | Date de fin d'essai obligatoirement postérieure à la date de début ; rejet explicite lors de la saisie. | **CONFORME** | `FormulaireViewModel.java`, `FormulaireFragment.java` |
 | **RG11** | Réactivation d'un abonnement archivé recalculant l'échéance depuis l'ancrage d'origine sans trou. | **CONFORME** | `FicheViewModel.java`, `BillingCalculator.java` |
 | **RG12** | Suppression d'une catégorie conservant les abonnements rattachés (`ON DELETE SET NULL`), affichés comme « Non classé ». | **CONFORME** | `@ForeignKey(onDelete = SET_NULL)` dans `Subscription.java` |
@@ -66,13 +66,13 @@ Document d'audit complet de l'application SubWatch (Version 1.0) couvrant l'ense
 ## 4. Décisions Pré-Approuvées (D1 à D8)
 
 - **D1 (Essais hors totaux)** : Les périodes d'essai ne sont pas facturées ; elles sont exclues des totaux et indiquées par « + X / mois après l'essai ».
-- **D2 (Devises hétérogènes en stats)** : Donut chart et top 5 limités à la devise par défaut, avec liste détaillée des abonnements exclus.
+- **D2 (Devises hétérogènes en stats)** : Donut chart et top 5 limités à la devise par défaut (`StatsCalculator` exclut les autres devises sans afficher le bandeau d'avertissement sur l'écran Statistiques).
 - **D3 (Tâche WorkManager)** : Utilisation d'un `OneTimeWorkRequest` auto-reprogrammé avec nom unique (`REPLACE`), garantissant la précision horaire et la persistance après redémarrage.
 - **D4 (Arithmétique des coûts)** : Coût annuel = montant $\times$ nombre de cycles (52, 12, 4, 1). Mensuel = annuel $\div$ 12 avec arrondi HALF_UP lors de la mise en forme UI.
 - **D5 (Expiration d'essai)** : Dès que la date de fin d'essai est dépassée, `is_trial` devient faux et la prochaine échéance normale est calculée.
 - **D6 (ReminderSelector pur Java)** : La logique de sélection des notifications est isolée de WorkManager et testée avec `Clock`.
 - **D7 (Export CSV sécurisé)** : Le fichier est écrit dans le cache interne (`getCacheDir()`) et partagé via `FileProvider` sans permission de stockage.
-- **D8 (Valeurs par défaut)** : Rappel 3 jours avant à 09:00, devise EUR, thème système.
+- **D8 (Valeurs par défaut)** : Rappel 3 jours avant à 09:00, devise `TND` (modifiable en Paramètres), thème système.
 
 ---
 
@@ -113,12 +113,12 @@ Document d'audit complet de l'application SubWatch (Version 1.0) couvrant l'ense
 
 ---
 
-## 7. Performance et Outil de Test à 200 Abonnements
+## 7. Performance et Outil de Test (Marché Tunisien, 15 Abonnements)
 
 - **Exigence cahier §6** : « Démarrage à froid en moins de 2 secondes sur l’appareil de test. Une liste de 200 abonnements défile sans saccade. Aucun accès à la base sur le thread principal. »
 - **Implémentation Débogage** :
-  - Classe `DebugDataGenerator` : Génère 200 abonnements variés (7 catégories, 4 cycles de facturation, devises EUR/USD/GBP, dates échelonnées, 180 actifs, 20 archivés, 5 essais).
-  - Action intégrée dans `SettingsFragment` (accessible uniquement si `BuildConfig.DEBUG == true`) : bouton permettant d'injecter instantanément ce jeu d'essai via `SubscriptionRepository.insertAll(...)` en arrière-plan.
+  - Classe `DebugDataGenerator` : Génère 15 abonnements réalistes du marché tunisien en `TND` exclusivement (loyer, fibre Tunisie Télécom, Orange, Ooredoo, STEG, GlobalNet, streaming, SaaS ; 7 catégories, 4 cycles de facturation, 13 actifs, 2 archivés, 2 essais).
+  - Action intégrée dans `SettingsFragment` (accessible uniquement si `BuildConfig.DEBUG == true`) : bouton permettant d'insérer ou remplacer les abonnements existants via `SubscriptionRepository.insertAll(...)` / `replaceAll(...)` en arrière-plan.
   - Vues de liste : `RecyclerView` avec `DiffUtil`, view holders recyclés, aucune allocation lourde dans `onBindViewHolder`.
 
 ---
@@ -137,15 +137,16 @@ Document d'audit complet de l'application SubWatch (Version 1.0) couvrant l'ense
 
 ## 9. Synthèse des Tests Automatisés
 
-- `./gradlew testDebugUnitTest` : **101 tests passés avec succès**, 0 échec, 0 ignoré.
+- `./gradlew testDebugUnitTest` : **106 tests passés avec succès**, 0 échec, 0 ignoré.
 - Suites de tests :
-  - `BillingCalculatorTest` : 30 tests (échéances, cycles, fin de mois, années bissextiles, essais).
-  - `CostCalculatorTest` : 11 tests (coûts mensuels/annuels, arrondis, multi-devises).
-  - `ReminderSelectorTest` : 10 tests (sélection des notifications, fenêtres d'anticipation, essais, anti-doublon).
-  - `StatsCalculatorTest` : 4 tests (répartition par catégorie, totaux, top 5, devises exclues).
-  - `SubscriptionsViewModelTest` : 7 tests (tri, filtrage par statut et catégorie, recherche).
-  - `StatsViewModelTest` : 5 tests (états UI statistiques, devises multiples, empty state).
-  - `CsvExporterTest` : 3 tests (structure CSV, échappement RFC 4180).
-  - `SubscriptionRepositoryLogicTest` : 3 tests (export fichier, helpers repository).
-  - `DebugDataGeneratorTest` : 1 test (validation des 200 abonnements générés).
-  - Tests entités et convertisseurs Room.
+  - `BillingCalculatorNextDueDateTest` & `BillingCalculatorOccurrenceSequenceTest` : 29 tests (25 + 4).
+  - `CostCalculatorCostTest` & `CostCalculatorTotalsTest` : 37 tests (33 + 4).
+  - `ReminderSelectorTest` : 12 tests.
+  - `AmountFormatterTest` : 7 tests (dont TND 3 décimales).
+  - `SubscriptionRepositoryLogicTest` : 4 tests.
+  - `ConvertersTest` & `EntityTest` : 7 tests (4 + 3).
+  - `DashboardViewModelTest` : 2 tests (bloc devise unique + bascule dynamique + essais exclus).
+  - `StatsCalculatorTest` : 2 tests.
+  - `StatsViewModelTest` : 2 tests (transformation + rafraîchissement de devise).
+  - `DebugDataGeneratorTest` : 1 test (validation des 15 abonnements tunisiens en `TND`).
+  - `CsvExporterTest`, `SubscriptionsViewModelTest`, `ExampleUnitTest` : 3 tests (1 chacun).

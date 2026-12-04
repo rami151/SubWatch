@@ -30,6 +30,13 @@ public class AmountFormatterTest {
     }
 
     @Test
+    public void parseAndFormat_tnd_threeDecimals() {
+        assertEquals(89900L, AmountFormatter.parseToMinorUnits("89,900", "TND"));
+        assertEquals(950000L, AmountFormatter.parseToMinorUnits("950", "TND"));
+        assertEquals("89,900", AmountFormatter.formatToDecimalString(89900L, "TND"));
+    }
+
+    @Test
     public void parseToMinorUnits_invalidInputs() {
         assertThrows(IllegalArgumentException.class, () -> AmountFormatter.parseToMinorUnits("", "EUR"));
         assertThrows(IllegalArgumentException.class, () -> AmountFormatter.parseToMinorUnits("0", "EUR"));

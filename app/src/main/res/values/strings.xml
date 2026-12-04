@@ -163,17 +163,19 @@
     <string name="stats_monthly_spending">Dépenses mensuelles · %s</string>
     <string name="stats_most_expensive_title">Les plus coûteux · par mois</string>
     <string name="stats_by_currency">Par devise</string>
-    <string name="stats_excluded_notice_single">%1$d abonnement en %2$s n\'est pas inclus (%3$s, %4$s)</string>
-    <string name="stats_excluded_notice_multiple">%1$d abonnements ne sont pas inclus (%2$s)</string>
     <string name="stats_empty_title">Aucune donnée</string>
     <string name="stats_empty_subtitle">Ajoutez des abonnements dans votre devise par défaut (%s) pour afficher les statistiques.</string>
     <string name="cd_stats_chart">Graphique de répartition par catégorie</string>
 
-    <!-- Debug (cahier §6) -->
+    <!-- Debug -->
     <string name="settings_section_debug">Débogage</string>
-    <string name="settings_debug_insert_label">Générer 200 abonnements</string>
-    <string name="settings_debug_insert_subtitle">Insère 200 abonnements de test pour vérifier la fluidité du défilement</string>
+    <string name="settings_debug_insert_label">Générer 15 abonnements</string>
+    <string name="settings_debug_insert_subtitle">Insère 15 abonnements adaptés au marché tunisien</string>
     <string name="btn_generate">Générer</string>
     <string name="settings_debug_inserting">Génération en cours…</string>
-    <string name="settings_debug_success">200 abonnements de test insérés</string>
+    <string name="settings_debug_success">15 abonnements tunisiens insérés</string>
+    <string name="settings_debug_replace_title">Remplacer les données ?</string>
+    <string name="settings_debug_replace_message">%1$d abonnement(s) sont déjà enregistrés. Voulez-vous les supprimer et les remplacer par 15 abonnements du marché tunisien ?</string>
+    <string name="settings_debug_replace_confirm">Remplacer tout</string>
+    <string name="settings_debug_add_anyway">Ajouter</string>
 </resources>

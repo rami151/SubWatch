@@ -11,7 +11,7 @@ import androidx.appcompat.app.AppCompatDelegate;
  * Defaults:
  * - reminder delay: 3 days (range 0 to 14)
  * - reminder time: 09:00
- * - default currency: EUR
+ * - default currency: TND (tunable in Settings)
  * - theme: follows the system
  */
 public class SubWatchPreferences {
@@ -27,7 +27,7 @@ public class SubWatchPreferences {
     public static final int DEFAULT_DELAY_DAYS = 3;
     public static final int DEFAULT_TIME_HOUR = 9;
     public static final int DEFAULT_TIME_MINUTE = 0;
-    public static final String DEFAULT_CURRENCY = "EUR";
+    public static final String DEFAULT_CURRENCY = "TND";
     public static final String THEME_LIGHT = "light";
     public static final String THEME_DARK = "dark";
     public static final String THEME_SYSTEM = "system";

@@ -208,6 +208,21 @@ public class SubscriptionRepository {
         });
     }
 
+    public void getSubscriptionCount(@NonNull Consumer<Integer> onResult) {
+        executor.execute(() -> {
+            List<Subscription> all = subscriptionDao.getAllSubscriptionsSync();
+            int count = all != null ? all.size() : 0;
+            dispatchCallback(onResult, count);
+        });
+    }
+
+    public void replaceAll(@NonNull List<Subscription> subscriptions, @Nullable Runnable onComplete) {
+        executor.execute(() -> {
+            subscriptionDao.replaceAll(subscriptions);
+            dispatchCallback(onComplete);
+        });
+    }
+
     public void update(@NonNull Subscription subscription) {
         update(subscription, null);
     }

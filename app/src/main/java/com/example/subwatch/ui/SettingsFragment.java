@@ -12,9 +12,12 @@ import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 
+import com.example.subwatch.BuildConfig;
 import com.example.subwatch.R;
+import com.example.subwatch.data.entity.Subscription;
 import com.example.subwatch.data.preference.SubWatchPreferences;
 import com.example.subwatch.data.repository.SubscriptionRepository;
+import com.example.subwatch.data.util.DebugDataGenerator;
 import com.example.subwatch.databinding.FragmentSettingsBinding;
 import com.example.subwatch.worker.ReminderScheduler;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -23,6 +26,7 @@ import com.google.android.material.timepicker.MaterialTimePicker;
 import com.google.android.material.timepicker.TimeFormat;
 
 import java.io.File;
+import java.time.LocalDate;
 import java.util.Currency;
 import java.util.List;
 import java.util.Locale;
@@ -79,10 +83,10 @@ public class SettingsFragment extends Fragment {
 
         binding.buttonExportCsv.setOnClickListener(v -> exportCsv());
 
-        if (com.example.subwatch.BuildConfig.DEBUG) {
+        if (BuildConfig.DEBUG) {
             binding.dividerDebug.setVisibility(View.VISIBLE);
             binding.containerDebug.setVisibility(View.VISIBLE);
-            binding.buttonDebugInsert200.setOnClickListener(v -> insertDebugData());
+            binding.buttonDebugInsert15.setOnClickListener(v -> insertDebugData());
         } else {
             binding.dividerDebug.setVisibility(View.GONE);
             binding.containerDebug.setVisibility(View.GONE);
@@ -90,18 +94,43 @@ public class SettingsFragment extends Fragment {
     }
 
     private void insertDebugData() {
-        binding.buttonDebugInsert200.setEnabled(false);
+        binding.buttonDebugInsert15.setEnabled(false);
+        SubscriptionRepository repository = SubscriptionRepository.getInstance(requireActivity().getApplication());
+
+        repository.getSubscriptionCount(count -> {
+            if (!isAdded() || binding == null) return;
+            if (count == 0) {
+                runDebugInsert(repository, false);
+                return;
+            }
+            binding.buttonDebugInsert15.setEnabled(true);
+            new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.settings_debug_replace_title)
+                    .setMessage(getString(R.string.settings_debug_replace_message, count))
+                    .setPositiveButton(R.string.settings_debug_replace_confirm, (d, w) -> runDebugInsert(repository, true))
+                    .setNeutralButton(R.string.settings_debug_add_anyway, (d, w) -> runDebugInsert(repository, false))
+                    .setNegativeButton(R.string.dialog_cancel, null)
+                    .show();
+        });
+    }
+
+    private void runDebugInsert(@NonNull SubscriptionRepository repository, boolean replaceExisting) {
+        if (!isAdded() || binding == null) return;
+        binding.buttonDebugInsert15.setEnabled(false);
         Snackbar.make(binding.getRoot(), R.string.settings_debug_inserting, Snackbar.LENGTH_SHORT).show();
 
-        SubscriptionRepository repository = SubscriptionRepository.getInstance(requireActivity().getApplication());
-        java.util.List<com.example.subwatch.data.entity.Subscription> mockList =
-                com.example.subwatch.data.util.DebugDataGenerator.generate200Subscriptions(java.time.LocalDate.now());
-
-        repository.insertAll(mockList, () -> {
-            if (!isAdded()) return;
-            binding.buttonDebugInsert200.setEnabled(true);
+        List<Subscription> mockList = DebugDataGenerator.generate15Subscriptions(LocalDate.now());
+        Runnable onDone = () -> {
+            if (!isAdded() || binding == null) return;
+            binding.buttonDebugInsert15.setEnabled(true);
             Snackbar.make(binding.getRoot(), R.string.settings_debug_success, Snackbar.LENGTH_SHORT).show();
-        });
+        };
+
+        if (replaceExisting) {
+            repository.replaceAll(mockList, onDone);
+        } else {
+            repository.insertAll(mockList, onDone);
+        }
     }
 
     private void updateUi() {
