@@ -14,7 +14,7 @@
         android:paddingStart="16dp"
         android:paddingTop="8dp"
         android:paddingEnd="16dp"
-        android:paddingBottom="48dp">
+        android:paddingBottom="24dp">
 
         <!-- Subtitle: Par mois, en EUR -->
         <TextView
@@ -85,46 +85,6 @@
                     android:orientation="vertical" />
 
             </LinearLayout>
-
-            <!-- Excluded non-default currency notice card (RG9, D2) -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardExcludedNotice"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:visibility="gone"
-                app:cardBackgroundColor="?attr/colorSecondaryContainer"
-                app:cardCornerRadius="10dp"
-                app:cardElevation="0dp"
-                app:strokeColor="?attr/colorOutlineVariant"
-                app:strokeWidth="1dp"
-                tools:visibility="visible">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="12dp">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_warning"
-                        app:tint="?attr/colorOnSurfaceVariant" />
-
-                    <TextView
-                        android:id="@+id/textExcludedNotice"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:layout_weight="1"
-                        android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        tools:text="1 abonnement en USD n'est pas inclus (Notion, 10,00 $)" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
 
             <!-- Section 2 Header: Les plus coûteux · par mois -->
             <LinearLayout

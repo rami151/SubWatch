@@ -102,6 +102,50 @@ public class StatsViewModelTest {
         assertEquals("Netflix", result.getTopSubscriptions().get(0).getName());
     }
 
+    @Test
+    public void testRefreshCurrencyRecomputesStatsWhenDefaultCurrencyChanges() {
+        FakeSubDao fakeDao = new FakeSubDao(activeListLiveData);
+        FakeCatDao fakeCatDao = new FakeCatDao();
+        SubscriptionRepository repository = new SubscriptionRepository(fakeDao, fakeCatDao, new DirectExecutorService());
+
+        Category videoCat = new Category("Vidéo", 0xFF285644);
+        Category otherCat = new Category("Autre", 0xFF5C675F);
+        Subscription eurSub = new Subscription.Builder()
+                .id(1L).name("Disney+").amountMinor(899L).currency("EUR")
+                .billingCycle(BillingCycle.MONTHLY).startDate(LocalDate.of(2026, 1, 1))
+                .nextDueDate(LocalDate.of(2026, 12, 1)).status(SubscriptionStatus.ACTIVE).build();
+        Subscription tndSub = new Subscription.Builder()
+                .id(2L).name("Loyer Appartement").amountMinor(950_000L).currency("TND")
+                .billingCycle(BillingCycle.MONTHLY).startDate(LocalDate.of(2026, 1, 1))
+                .nextDueDate(LocalDate.of(2026, 12, 1)).status(SubscriptionStatus.ACTIVE).build();
+        activeListLiveData.setValue(List.of(
+                new SubscriptionWithCategory(eurSub, videoCat),
+                new SubscriptionWithCategory(tndSub, otherCat)
+        ));
+
+        final String[] currentCurrency = {"EUR"};
+        SubWatchPreferences prefs = new SubWatchPreferences() {
+            @Override
+            public String getDefaultCurrency() {
+                return currentCurrency[0];
+            }
+        };
+
+        StatsViewModel viewModel = new StatsViewModel(new Application(), repository, prefs, "Non classé");
+        viewModel.getStatsResult().observeForever(result -> {});
+
+        assertEquals("EUR", viewModel.getStatsResult().getValue().getCurrency());
+        assertEquals(899L, viewModel.getStatsResult().getValue().getTotalMonthlyMinor());
+
+        // Simulate user changing default currency to TND in Paramètres and returning to Statistiques
+        currentCurrency[0] = "TND";
+        viewModel.refreshCurrency();
+
+        assertEquals("TND", viewModel.getStatsResult().getValue().getCurrency());
+        assertEquals(950_000L, viewModel.getStatsResult().getValue().getTotalMonthlyMinor());
+        assertEquals("Loyer Appartement", viewModel.getStatsResult().getValue().getTopSubscriptions().get(0).getName());
+    }
+
     private static class DirectExecutorService implements ExecutorService {
         @Override public void shutdown() {}
         @NonNull @Override public List<Runnable> shutdownNow() { return Collections.emptyList(); }
