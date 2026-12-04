@@ -130,6 +130,7 @@ public class StatsViewModelTest {
         @Override public int update(Subscription subscription) { return 0; }
         @Override public int delete(Subscription subscription) { return 0; }
         @Override public int deleteById(long id) { return 0; }
+        @Override public int deleteAll() { return 0; }
         @Override public LiveData<Subscription> getSubscriptionById(long id) { return null; }
         @Override public Subscription getSubscriptionByIdSync(long id) { return null; }
         @Override public LiveData<List<Subscription>> getAllSubscriptions() { return null; }

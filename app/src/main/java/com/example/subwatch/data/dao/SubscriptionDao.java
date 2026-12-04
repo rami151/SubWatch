@@ -37,6 +37,15 @@ public interface SubscriptionDao {
     @Query("DELETE FROM subscription WHERE id = :id")
     int deleteById(long id);
 
+    @Query("DELETE FROM subscription")
+    int deleteAll();
+
+    @Transaction
+    default void replaceAll(List<Subscription> subscriptions) {
+        deleteAll();
+        insertAll(subscriptions);
+    }
+
     @Query("SELECT * FROM subscription WHERE id = :id")
     LiveData<Subscription> getSubscriptionById(long id);
 
