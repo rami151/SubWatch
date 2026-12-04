@@ -84,6 +84,9 @@ public class DashboardFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        if (viewModel != null) {
+            viewModel.refreshCurrency();
+        }
         updatePermissionBanner();
     }
 
