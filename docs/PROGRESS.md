@@ -28,6 +28,7 @@ None.
 - Step 8 decisions: exhaustive audit documented in docs/AUDIT.md, 200 subscriptions mock generator wired under BuildConfig.DEBUG, R8 whole-program optimization and shrinking enabled for assembleRelease with proguard-rules.pro.
 - Step 9 decisions: complete project report outline documented in docs/REPORT_OUTLINE.md covering technical, architectural, testing, and git chronology without generating prose text.
 - UI fix: custom segmented bottom navigation bar matching Figma 5:127/6:260 ensuring tab label text is enclosed inside the active 12dp pill button rather than below an empty M3 indicator icon container.
+- Post-step-9 Tunisian & UX refinement (`fa3db95`, 2026-12-04): replaced 200 generic test subscriptions with 15 Tunisian-market items all in `TND`, changed initial default currency (Preferences & Formulaire) to `TND`, updated Dashboard to show a single card for the configured default currency with live refresh, removed Statistiques excluded-currency card and refreshed stats on currency change, and placed `CoordinatorLayout` strictly above `bottomNav` so tabs and the `+ Ajouter` FAB never overlap.
 
 ## Cahier changes to apply
 - **RG3 rounding sentence**: Calculations are exact (annual cost in minor units = amount x cycles per year). Rounding (HALF_UP) is only applied when displaying monthly equivalent, and totals are summed before rounding.
