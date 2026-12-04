@@ -25,6 +25,8 @@ public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
     private NavController navController;
+    private int lastBottomSystemInset = 0;
+    private int lastBottomImeInset = 0;
 
     /** IDs of the three top-level (bottom-nav) destinations. */
     private static final Set<Integer> TOP_LEVEL_IDS = Set.of(
@@ -55,7 +57,10 @@ public class MainActivity extends AppCompatActivity {
         // Edge-to-edge insets
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            binding.bottomNav.setPadding(0, 0, 0, systemBars.bottom);
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            lastBottomSystemInset = systemBars.bottom;
+            lastBottomImeInset = ime.bottom;
+            applyBottomInsets();
             return insets;
         });
 
@@ -93,6 +98,7 @@ public class MainActivity extends AppCompatActivity {
             // Hide on Formulaire and Paramètres
             binding.bottomNav.setVisibility(
                     (isFormulaire || isSettings) ? View.GONE : View.VISIBLE);
+            applyBottomInsets();
 
             // --- Toolbar navigation icon ---
             binding.toolbar.setNavigationIcon(null);
@@ -132,6 +138,16 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onSupportNavigateUp() {
         return navController.navigateUp() || super.onSupportNavigateUp();
+    }
+
+    private void applyBottomInsets() {
+        if (binding.bottomNav.getVisibility() == View.VISIBLE) {
+            binding.bottomNav.setPadding(0, 0, 0, lastBottomSystemInset);
+            binding.navHostFragment.setPadding(0, 0, 0, 0);
+        } else {
+            binding.bottomNav.setPadding(0, 0, 0, 0);
+            binding.navHostFragment.setPadding(0, 0, 0, Math.max(lastBottomSystemInset, lastBottomImeInset));
+        }
     }
 
     private void navigateToTab(int destinationId) {
